@@ -40,6 +40,7 @@
   <meta name="theme-color" content="#2F5D50" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script src="./config.js"></script>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -61,6 +62,7 @@
         <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E8F1EE] text-[#2F5D50] text-xs font-bold">
           1.000 Hari Lengkap
         </span>
+        <span id="syncStatusBadge" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F3EFE8] text-[#5C6B73] text-[11px] font-semibold">Lokal</span>
         <div class="flex items-center gap-1.5 bg-white border border-[#E6E1D8] rounded-full px-3 py-1 text-xs font-bold">
           <span class="text-[#2F5D50]" id="headerDoneCount">0</span>
           <span class="text-[#5C6B73]">/ 1.000</span>
@@ -341,10 +343,30 @@
             </label>
           </div>
         </div>
-        <div class="card p-5 lg:col-span-7">
-          <h2 class="text-base font-bold text-[#1F2933] mb-3">Progres 6 Domain Stimulasi</h2>
-          <div class="relative h-64">
-            <canvas id="domainProgressChart"></canvas>
+        <div class="card p-5 lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[#1F2933]">Sinkronisasi Keluarga (Supabase)</h2>
+              <p class="text-xs text-[#5C6B73]">Pakai 1 <strong>Kode Keluarga</strong> yang sama di HP Ayah &amp; Ibu agar centang, catatan, dan tantrum log tersinkron otomatis.</p>
+            </div>
+            <span id="syncPanelStatus" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F3EFE8] text-[#5C6B73]">Belum Terhubung</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="familyCodeInput" type="text" placeholder="Contoh: RAKA-2026" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-[#D8D2C6] text-sm font-bold uppercase tracking-wider bg-white" />
+            <button id="genFamilyCodeBtn" type="button" class="px-3 py-2 rounded-xl bg-[#F3EFE8] hover:bg-[#E7E1D6] text-xs font-bold text-[#1F2933]">Acak Kode</button>
+            <button id="connectFamilyBtn" type="button" class="px-4 py-2 rounded-xl bg-[#2F5D50] hover:bg-[#24493E] text-white text-xs font-bold">Hubungkan</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="pullCloudBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[#1D6FA5] text-[#1D6FA5] text-xs font-bold hover:bg-[#E7F3FA]">Tarik Data Terbaru</button>
+            <button id="pushCloudBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[#2F5D50] text-[#2F5D50] text-xs font-bold hover:bg-[#E8F1EE]">Kirim Data Sekarang</button>
+            <button id="disconnectFamilyBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[#E2C2B8] text-[#B34B30] text-xs font-semibold hover:bg-[#FBECE7]">Putuskan</button>
+          </div>
+          <p id="syncDetailText" class="text-[11px] text-[#5C6B73]">Data tetap tersimpan lokal di HP ini meskipun sedang offline.</p>
+          <div class="pt-3 border-t border-[#EFEBE3]">
+            <h3 class="text-sm font-bold text-[#1F2933] mb-2">Progres 6 Domain Stimulasi</h3>
+            <div class="relative h-52">
+              <canvas id="domainProgressChart"></canvas>
+            </div>
           </div>
         </div>
       </div>
@@ -1028,9 +1050,132 @@
         }
       } catch (e) {}
     }
+    // =========================================================================
+    // SUPABASE FAMILY SYNC (REST API + Offline localStorage fallback)
+    // =========================================================================
+    const FAM_KEY = 'teman_1000_hari_family_code_v1';
+    let familyCode = '';
+    try { familyCode = localStorage.getItem(FAM_KEY) || ''; } catch (e) {}
+
+    function getSupaCfg() {
+      const c = window.TEMAN_CONFIG || {};
+      const url = (c.supabaseUrl || '').replace(/\/+$/, '');
+      const key = c.supabaseAnonKey || '';
+      const tbl = c.tableName || 'teman_1000_hari_families';
+      return { ready: Boolean(url && key), url, key, tbl };
+    }
+
+    function setSyncBadge(text, styleClass) {
+      const b1 = document.getElementById('syncStatusBadge');
+      const b2 = document.getElementById('syncPanelStatus');
+      if (b1) { b1.textContent = text; b1.className = 'hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ' + styleClass; }
+      if (b2) { b2.textContent = text; b2.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full ' + styleClass; }
+    }
+
+    function refreshSyncUI() {
+      const cfg = getSupaCfg();
+      const inp = document.getElementById('familyCodeInput');
+      if (inp) inp.value = familyCode;
+      if (!cfg.ready) {
+        setSyncBadge('Mode Lokal', 'bg-[#F3EFE8] text-[#5C6B73]');
+        const dt = document.getElementById('syncDetailText');
+        if (dt) dt.textContent = 'Supabase belum dikonfigurasi di config.js — aplikasi berjalan aman secara lokal.';
+        return;
+      }
+      if (!familyCode) {
+        setSyncBadge('Siap Sync', 'bg-[#F3EFE8] text-[#5C6B73]');
+        return;
+      }
+      setSyncBadge('Terhubung · ' + familyCode, 'bg-[#E8F1EE] text-[#2F5D50]');
+    }
+
+    async function pushToCloud(silent) {
+      const cfg = getSupaCfg();
+      if (!cfg.ready || !familyCode) return false;
+      setSyncBadge('Menyimpan...', 'bg-[#FAF3E3] text-[#B07D22]');
+      try {
+        const res = await fetch(`${cfg.url}/rest/v1/${cfg.tbl}?on_conflict=family_code`, {
+          method: 'POST',
+          headers: {
+            'apikey': cfg.key,
+            'Authorization': 'Bearer ' + cfg.key,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify({
+            family_code: familyCode,
+            payload: app,
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setSyncBadge('Tersinkron · ' + familyCode, 'bg-[#E8F1EE] text-[#2F5D50]');
+        const dt = document.getElementById('syncDetailText');
+        if (dt) dt.textContent = 'Terakhir tersinkron ke cloud: ' + new Date().toLocaleTimeString('id-ID');
+        if (!silent) toast('Data terkirim ke cloud (' + familyCode + ')!');
+        return true;
+      } catch (e) {
+        setSyncBadge('Offline (Lokal)', 'bg-[#FBECE7] text-[#C46347]');
+        if (!silent) toast('Gagal kirim ke cloud. Data tetap aman di HP ini.');
+        return false;
+      }
+    }
+
+    async function pullFromCloud(silent) {
+      const cfg = getSupaCfg();
+      if (!cfg.ready || !familyCode) return false;
+      setSyncBadge('Menarik data...', 'bg-[#E7F3FA] text-[#1D6FA5]');
+      try {
+        const res = await fetch(`${cfg.url}/rest/v1/${cfg.tbl}?family_code=eq.${encodeURIComponent(familyCode)}&select=payload,updated_at`, {
+          method: 'GET',
+          headers: {
+            'apikey': cfg.key,
+            'Authorization': 'Bearer ' + cfg.key
+          }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = await res.json();
+        if (!rows || rows.length === 0) {
+          // Belum ada di cloud -> upload data lokal sebagai awal
+          await pushToCloud(true);
+          if (!silent) toast('Kode baru dibuat di cloud: ' + familyCode);
+          return true;
+        }
+        const p = rows[0].payload || {};
+        app = {
+          name: p.name || app.name || '',
+          dob: p.dob || app.dob || '',
+          done: Array.isArray(p.done) ? p.done : [],
+          notes: p.notes && typeof p.notes === 'object' ? p.notes : {},
+          tantrums: Array.isArray(p.tantrums) ? p.tantrums : []
+        };
+        try { localStorage.setItem(STORE, JSON.stringify(app)); } catch (e) {}
+        ui.currentDay = getBabyDay();
+        document.getElementById('headerDoneCount').textContent = app.done.length;
+        if (ui.tab === 'today') renderToday();
+        if (ui.tab === 'all1000') renderAllDays();
+        if (ui.tab === 'tantrum') renderTantrum();
+        if (ui.tab === 'profile') renderProfile();
+        setSyncBadge('Tersinkron · ' + familyCode, 'bg-[#E8F1EE] text-[#2F5D50]');
+        const dt = document.getElementById('syncDetailText');
+        if (dt) dt.textContent = 'Data cloud dimuat (' + (rows[0].updated_at ? new Date(rows[0].updated_at).toLocaleString('id-ID') : 'baru saja') + ').';
+        if (!silent) toast('Data keluarga berhasil disinkronkan!');
+        return true;
+      } catch (e) {
+        setSyncBadge('Offline (Lokal)', 'bg-[#FBECE7] text-[#C46347]');
+        if (!silent) toast('Gagal mengambil data cloud. Cek koneksi internet.');
+        return false;
+      }
+    }
+
     function save() {
       try { localStorage.setItem(STORE, JSON.stringify(app)); } catch (e) {}
+      if (familyCode && getSupaCfg().ready) {
+        clearTimeout(window.__syncTimer);
+        window.__syncTimer = setTimeout(() => pushToCloud(true), 400);
+      }
     }
+
     function getBabyDay() {
       if (!app.dob) return 1;
       const dob = new Date(app.dob + 'T00:00:00');
@@ -1345,6 +1490,32 @@
           } catch (err) { toast('File backup tidak valid.'); }
         };
         r.readAsText(f); e.target.value = '';
+      });
+
+      refreshSyncUI();
+      if (familyCode && getSupaCfg().ready) { pullFromCloud(true); }
+
+      document.getElementById('genFamilyCodeBtn').addEventListener('click', () => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        const prefix = (app.name || 'BAYI').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4) || 'BAYI';
+        document.getElementById('familyCodeInput').value = `${prefix}-${code}`;
+      });
+      document.getElementById('connectFamilyBtn').addEventListener('click', async () => {
+        const v = document.getElementById('familyCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        if (!v || v.length < 4) { toast('Masukkan Kode Keluarga minimal 4 karakter.'); return; }
+        familyCode = v;
+        try { localStorage.setItem(FAM_KEY, familyCode); } catch (e) {}
+        await pullFromCloud(false);
+      });
+      document.getElementById('pullCloudBtn').addEventListener('click', () => pullFromCloud(false));
+      document.getElementById('pushCloudBtn').addEventListener('click', () => pushToCloud(false));
+      document.getElementById('disconnectFamilyBtn').addEventListener('click', () => {
+        familyCode = '';
+        try { localStorage.removeItem(FAM_KEY); } catch (e) {}
+        refreshSyncUI();
+        toast('Sinkronisasi diputus. Mode lokal aktif.');
       });
 
       renderToday();
