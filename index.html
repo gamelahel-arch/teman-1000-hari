@@ -85,6 +85,7 @@
           <button data-tab="recipes" class="nav-btn px-3 py-1.5 rounded-lg bg-white border border-[#E6E1D8]">Resep MPASI</button>
           <button data-tab="scripts" class="nav-btn px-3 py-1.5 rounded-lg bg-white border border-[#E6E1D8]">Script Dialog</button>
           <button data-tab="audio" class="nav-btn px-3 py-1.5 rounded-lg bg-white border border-[#E6E1D8]">Dengar &amp; Tiru</button>
+          <button data-tab="skrining" class="nav-btn px-3 py-1.5 rounded-lg bg-white border border-[#E6E1D8]">Skrining &amp; Bonus</button>
           <button data-tab="profile" class="nav-btn px-3 py-1.5 rounded-lg bg-white border border-[#E6E1D8]">Profil &amp; Data</button>
         </div>
       </div>
@@ -114,6 +115,58 @@
         </div>
         <div class="lg:col-span-5 relative min-h-[190px] bg-[#EFEBE3]">
           <img src="./hero.jpg" loading="eager" decoding="async" alt="Orang tua bermain bersama bayi" class="w-full h-full object-cover max-w-full" />
+        </div>
+      </div>
+
+      <!-- V6: Gamifikasi Streak & Bintang + Pemilih Usia Cepat -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="card p-4 lg:col-span-7 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#E8F1EE]/80 to-white border-[#C7DDD6]">
+          <div class="flex items-center gap-4">
+            <div class="text-center">
+              <p class="text-[10px] font-bold uppercase text-[#5C6B73]">Bintang</p>
+              <p id="v6StarsCount" class="text-lg sm:text-xl font-extrabold text-[#B07D22]">0 ⭐</p>
+            </div>
+            <div class="h-8 w-px bg-[#D8D2C6]"></div>
+            <div class="text-center">
+              <p class="text-[10px] font-bold uppercase text-[#5C6B73]">Beruntun</p>
+              <p id="v6StreakCount" class="text-lg sm:text-xl font-extrabold text-[#C46347]">0 hr 🔥</p>
+            </div>
+            <div class="h-8 w-px bg-[#D8D2C6]"></div>
+            <div>
+              <p id="v6BadgeLabel" class="text-[11px] font-bold text-[#2F5D50]">Mulai hari pertama!</p>
+              <div class="w-28 sm:w-36 h-2 rounded-full bg-[#EFEBE3] mt-1 overflow-hidden">
+                <div id="v6BadgeBar" class="h-full bg-[#2F5D50] rounded-full transition-all" style="width:0%"></div>
+              </div>
+              <p id="v6BadgeHint" class="text-[10px] text-[#5C6B73] mt-0.5">7 hari → Lencana Konsisten</p>
+            </div>
+          </div>
+          <button data-goto="skrining" class="px-3 py-1.5 rounded-xl bg-white border border-[#2F5D50] text-[#2F5D50] text-[11px] font-bold hover:bg-[#E8F1EE] transition">
+            Cek Skrining Tahap
+          </button>
+        </div>
+
+        <div class="card p-4 lg:col-span-5 flex flex-col justify-center gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold text-[#1F2933]">Atur Usia Si Kecil (1 Ketuk)</p>
+            <span id="v6AgeHint" class="text-[10px] font-semibold text-[#5C6B73]">Opsional</span>
+          </div>
+          <div class="flex gap-2">
+            <select id="v6QuickAgeSelect" class="flex-1 px-2.5 py-1.5 rounded-xl border border-[#D8D2C6] text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#2F5D50]">
+              <option value="">Pilih tahap usia sekarang...</option>
+              <option value="1">0–3 bulan (Tahap 1 · Sensory)</option>
+              <option value="4">4–6 bulan (Tahap 2 · Explorer)</option>
+              <option value="7">7–9 bulan (Tahap 3 · Mover)</option>
+              <option value="10">10–12 bulan (Tahap 4 · Thinker)</option>
+              <option value="13">13–15 bulan (Tahap 5 · Inspector)</option>
+              <option value="16">16–18 bulan (Tahap 6 · Fine Motor)</option>
+              <option value="19">19–21 bulan (Tahap 7 · Builder)</option>
+              <option value="22">22–24 bulan (Tahap 8 · Investigator)</option>
+              <option value="25">25–27 bulan (Tahap 9 · Observer)</option>
+              <option value="28">28–30 bulan (Tahap 10 · Adventurer)</option>
+              <option value="31">31–33 bulan (Tahap 11 · Graduation)</option>
+            </select>
+            <button id="v6QuickAgeBtn" class="px-3 py-1.5 rounded-xl bg-[#2F5D50] text-white text-xs font-bold hover:bg-[#24493E] shrink-0">Lompat</button>
+          </div>
         </div>
       </div>
 
@@ -370,7 +423,66 @@
           <option value="Emosi">Perasaan</option>
         </select>
       </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex bg-[#EFEBE3] p-1 rounded-xl gap-1">
+          <button id="audioModeCardsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white text-[#1F2933] text-xs font-bold shadow-xs">Kartu Kata</button>
+          <button id="audioModeQuizBtn" type="button" class="px-3 py-1.5 rounded-lg text-[#5C6B73] text-xs font-bold">🎮 Main Tebak Suara</button>
+        </div>
+        <span id="quizScoreBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#FAF3E3] text-[#B07D22]">⭐ Bintang Kuis: 0</span>
+      </div>
+
+      <div id="audioQuizBox" class="hidden card p-5 sm:p-6 space-y-4 text-center">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-left">
+          <div>
+            <h3 class="text-base font-extrabold text-[#1F2933]">Kuis Tebak Suara</h3>
+            <p class="text-xs text-[#5C6B73]">Putar suara, lalu minta Si Kecil ketuk gambar yang tepat (+5 ⭐ setiap benar).</p>
+          </div>
+          <select id="quizLangSelect" class="px-3 py-1.5 rounded-xl border border-[#D8D2C6] text-xs font-semibold bg-white">
+            <option value="id-ID">Bahasa Indonesia (MP3)</option>
+            <option value="en-US">English (TTS)</option>
+          </select>
+        </div>
+        <div class="py-3 flex flex-wrap justify-center gap-2">
+          <button id="quizPlayBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#2F5D50] hover:bg-[#24493E] text-white text-sm font-bold shadow-xs transition">🔊 Putar Suara</button>
+          <button id="quizNextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#F3EFE8] hover:bg-[#E7E1D6] text-[#1F2933] text-sm font-bold transition">Soal Baru →</button>
+        </div>
+        <p id="quizFeedback" class="text-xs sm:text-sm font-bold text-[#5C6B73] min-h-[20px]">Ketuk "Putar Suara" untuk mulai bermain!</p>
+        <div id="quizOptions" class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-1"></div>
+      </div>
+
       <div id="audioGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- TAB: SKRINING MILESTONE & BONUS (V6 ATM) -->
+    <section id="tab-skrining" class="hidden space-y-5 fade-in">
+      <div class="card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2933]">Skrining Ceklist Milestone Akhir Tahap</h2>
+            <p class="text-xs sm:text-sm text-[#5C6B73]">Pantau capaian motorik, bicara, &amp; sosial Si Kecil per tahap usia (rujukan umum Kemenkes/IDAI).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="skriningStageSelect" class="px-3 py-2 rounded-xl border border-[#D8D2C6] text-xs font-bold bg-white"></select>
+            <button id="copySkriningBtn" type="button" class="px-3 py-2 rounded-xl bg-[#2F5D50] text-white text-xs font-bold hover:bg-[#24493E]">Salin Ringkasan DSA</button>
+          </div>
+        </div>
+        <div id="skriningSummary" class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE4DA] text-xs flex flex-wrap items-center justify-between gap-2"></div>
+        <div id="skriningList" class="space-y-2.5"></div>
+        <p class="text-[11px] text-[#7B8794] pt-1">Catatan: ceklist ini merupakan alat bantu pantau stimulasi di rumah, bukan diagnosis medis. Jika ada poin bertanda <strong>Perlu Cek</strong>, bawa ringkasan ini saat kunjungan Posyandu atau dokter spesialis anak (DSA).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="card p-5 space-y-3 lg:col-span-5">
+          <h3 class="text-base font-extrabold text-[#1F2933]">Checklist Kesiapan Orang Tua</h3>
+          <p class="text-xs text-[#5C6B73]">6 kebiasaan ringan supaya stimulasi 15 menit/hari tetap konsisten tanpa stres.</p>
+          <div id="parentChecklistBox" class="space-y-2"></div>
+        </div>
+        <div class="card p-5 space-y-3 lg:col-span-7">
+          <h3 class="text-base font-extrabold text-[#1F2933]">Glosarium Singkat 1.000 HPK</h3>
+          <p class="text-xs text-[#5C6B73]">Istilah tumbuh kembang populer yang sering muncul di panduan &amp; konsultasi dokter.</p>
+          <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 6: PROFIL & DATA -->
@@ -471,6 +583,10 @@
         <button data-menu-tab="tantrum" class="drawer-item w-full text-left p-3 rounded-xl bg-white border border-[#E6E1D8] hover:border-[#2F5D50] flex items-center gap-3 transition">
           <span class="w-9 h-9 rounded-lg bg-[#FBECE7] text-[#C46347] flex items-center justify-center shrink-0"><i data-lucide="activity" class="w-4 h-4"></i></span>
           <span><span class="block text-sm font-bold text-[#1F2933]">Tantrum 7 Hari</span><span class="block text-[11px] text-[#5C6B73]">Catat &amp; rekap pemicu</span></span>
+        </button>
+        <button data-menu-tab="skrining" class="drawer-item w-full text-left p-3 rounded-xl bg-white border border-[#E6E1D8] hover:border-[#2F5D50] flex items-center gap-3 transition">
+          <span class="w-9 h-9 rounded-lg bg-[#E8F1EE] text-[#2F5D50] flex items-center justify-center shrink-0"><i data-lucide="clipboard-check" class="w-4 h-4"></i></span>
+          <span><span class="block text-sm font-bold text-[#1F2933]">Skrining &amp; Bonus</span><span class="block text-[11px] text-[#5C6B73]">Ceklist 11 tahap + glosarium</span></span>
         </button>
         <button data-menu-tab="profile" class="drawer-item w-full text-left p-3 rounded-xl bg-white border border-[#E6E1D8] hover:border-[#2F5D50] flex items-center gap-3 transition">
           <span class="w-9 h-9 rounded-lg bg-[#E8F1EE] text-[#2F5D50] flex items-center justify-center shrink-0"><i data-lucide="user-circle" class="w-4 h-4"></i></span>
@@ -1159,7 +1275,7 @@
 
     // State
     const STORE = 'teman_1000_hari_pro_v1';
-    let app = { name: '', dob: '', done: [], notes: {}, tantrums: [] };
+    let app = { name: '', dob: '', done: [], notes: {}, tantrums: [], milestones: {}, parentChecks: [], quizStars: 0 };
     let ui = { tab: 'today', currentDay: 1, selectedStage: 1, showAll: false, search: '', domain: 'all', status: 'all', chart: null };
 
     function load() {
@@ -1171,7 +1287,10 @@
             name: p.name || '', dob: p.dob || '',
             done: Array.isArray(p.done) ? p.done : [],
             notes: p.notes && typeof p.notes === 'object' ? p.notes : {},
-            tantrums: Array.isArray(p.tantrums) ? p.tantrums : []
+            tantrums: Array.isArray(p.tantrums) ? p.tantrums : [],
+            milestones: p.milestones && typeof p.milestones === 'object' ? p.milestones : {},
+            parentChecks: Array.isArray(p.parentChecks) ? p.parentChecks : [],
+            quizStars: Number(p.quizStars) || 0
           };
         }
       } catch (e) {}
@@ -1539,6 +1658,226 @@
       }));
     }
 
+
+    // =========================================================================
+    // V6 ATM MODULES: Streak/Stars, Skrining Milestone, Bonus, Kuis Tebak Suara
+    // =========================================================================
+    const MILESTONES_DATA = {
+      1: ['Mengangkat kepala sesaat saat tummy time', 'Menatap wajah orang tua & mulai tersenyum', 'Terkejut atau tenang mendengar suara lembut', 'Mengikuti benda kontras bergerak ke kiri/kanan', 'Menggerakkan tangan & kaki dengan simetris'],
+      2: ['Mampu menahan kepala tegak saat digendong', 'Berguling dari telentang ke tengkurap/sebaliknya', 'Meraih & menggenggam mainan di depan mata', 'Mengeluarkan bunyi ocehan (babbling awal)', 'Tertawa nyaring saat diajak bermain'],
+      3: ['Duduk mandiri atau dengan sedikit sandaran', 'Mulai merangkak, mengesot, atau berputar di perut', 'Memindahkan benda dari satu tangan ke tangan lain', 'Menoleh saat dipanggil namanya', 'Mencari benda yang disembunyikan sebagian (cilukba)'],
+      4: ['Berdiri berpegangan & mulai merambat', 'Mengambil remah kecil dengan jempol & telunjuk (pincer)', 'Memahami kata sederhana seperti "tidak" atau "dadah"', 'Melambaikan tangan & bertepuk tangan', 'Meniru suara suku kata ma-ma / pa-pa'],
+      5: ['Berjalan beberapa langkah atau mandiri', 'Mengucapkan minimal 1–3 kata bermakna', 'Menunjuk benda yang diinginkan dengan jari', 'Minum dari cangkir dengan sedikit bantuan', 'Menyusun 2 balok sederhana'],
+      6: ['Berjalan stabil tanpa jatuh berlebihan', 'Mengenal & menunjuk 1–2 bagian tubuh sendiri', 'Mengucapkan 5–10 kata sederhana', 'Memasukkan benda kecil ke dalam botol/wadah', 'Makan sendiri memakai sendok (walau masih berantakan)'],
+      7: ['Mulai berlari kecil & menendang bola ke depan', 'Mengikuti instruksi 1 langkah ("ambil bolanya")', 'Menyusun 3–4 balok menjadi menara', 'Meniru aktivitas rumah tangga (pura-pura minum/menyapu)', 'Menunjukkan rasa sayang atau memeluk orang tua'],
+      8: ['Melompat kecil atau naik tangga berpegangan', 'Merangkai 2 kata bermakna ("mau minum", "mama sini")', 'Menyebutkan minimal 10–20 kata sehari-hari', 'Mencoret-coret garis lurus/lingkaran di kertas', 'Mulai menunjukkan minat bermain di dekat anak lain'],
+      9: ['Menendang & melempar bola dengan lebih terarah', 'Mulai menyebut nama perasaan dasar (senang/sedih/marah)', 'Melepas sepatu atau celana longgar dengan bantuan', 'Menyebut nama gambar hewan/buah yang familiar', 'Bertanya "apa itu?" atau menunjuk hal baru'],
+      10: ['Berdiri sesaat di atas 1 kaki atau jinjit', 'Berbicara dalam kalimat pendek 2–3 kata', 'Mencuci & mengeringkan tangan sendiri', 'Mengenal 1–2 warna atau bentuk dasar', 'Menirukan garis vertikal atau lingkaran sederhana'],
+      11: ['Melompat dengan 2 kaki secara bersamaan', 'Bercerita sederhana tentang kejadian hari ini', 'Bekerja sama merapikan mainan seusai bermain', 'Mengenal konsep banyak–sedikit / besar–kecil', 'Mulai siap latihan toilet mandiri sesuai tanda kesiapan']
+    };
+
+    const GLOSSARY_DATA = [
+      { term: 'Tummy Time', desc: 'Latihan tengkurap saat bayi bangun untuk menguatkan otot leher, bahu, & punggung sejak newborn.' },
+      { term: 'Pincer Grasp', desc: 'Keterampilan menjepit benda kecil pakai ibu jari dan telunjuk; fondasi makan mandiri & memegang pensil.' },
+      { term: 'Object Permanence', desc: 'Pemahaman bayi bahwa benda tetap ada meski tak terlihat (dilatih lewat main cilukba).' },
+      { term: 'GTM (Gerakan Tutup Mulut)', desc: 'Fase anak menolak makan; cek rasa bosan tekstur, jadwal makan, atau kondisi tumbuh gigi/sakit.' },
+      { term: 'Joint Attention', desc: 'Berbagi fokus antara anak, orang tua, dan satu objek — fondasi penting komunikasi & bahasa.' },
+      { term: 'Co-regulation', desc: 'Menenangkan diri bersama orang dewasa saat tantrum sebelum anak mampu mengatur emosinya sendiri.' },
+      { term: 'Sensory Play', desc: 'Bermain yang merangsang indra (raba, lihat, dengar, cium, gerak) memakai bahan aman di rumah.' },
+      { term: 'Parallel Play', desc: 'Balita bermain berdampingan dengan teman sebaya meski belum berbagi peran — normal di usia 1,5–2,5 thn.' },
+      { term: 'EPL (Practical Life)', desc: 'Aktivitas kemandirian Montessori harian seperti menuang air, mengelap meja, dan membereskan mainan.' },
+      { term: 'MPASI Adekuat', desc: 'Makanan pendamping ASI yang tepat waktu, bergizi lengkap (protein hewani), aman, dan responsif.' },
+      { term: 'Screen-Free', desc: 'Bebas layar pasif (HP/TV) terutama usia di bawah 2 tahun agar fokus bicara & motorik tetap optimal.' },
+      { term: 'Red Flag', desc: 'Tanda bahaya keterlambatan perkembangan yang sebaiknya segera dikonsultasikan ke dokter spesialis anak.' }
+    ];
+
+    const PARENT_CHECKS_DATA = [
+      'Menyisihkan 15 menit fokus tanpa HP saat sesi stimulasi harian.',
+      'Menyiapkan 1 wadah khusus alat peraga DIY agar mudah diambil & dirapikan.',
+      'Mengurangi layar pasif (TV/HP) di sekitar bayi selama bermain & makan.',
+      'Membacakan minimal 1 buku cerita atau mengajak ngobrol menatap mata tiap hari.',
+      'Menyimpan ringkasan skrining milestone sebelum jadwal Posyandu/DSA.',
+      'Tidak membandingkan kecepatan milestone Si Kecil dengan anak lain.'
+    ];
+
+    function calcStreak() {
+      if (!app.done || !app.done.length) return 0;
+      const set = new Set(app.done);
+      const maxD = Math.max(...app.done);
+      let s = 0;
+      for (let d = maxD; d >= 1; d--) {
+        if (set.has(d)) s++;
+        else break;
+      }
+      return s;
+    }
+
+    function updateV6TodayBar() {
+      const doneCount = app.done.length;
+      const totalStars = doneCount * 10 + (Number(app.quizStars) || 0);
+      const streak = calcStreak();
+      const sEl = document.getElementById('v6StarsCount');
+      const stEl = document.getElementById('v6StreakCount');
+      const lblEl = document.getElementById('v6BadgeLabel');
+      const barEl = document.getElementById('v6BadgeBar');
+      const hintEl = document.getElementById('v6BadgeHint');
+      if (sEl) sEl.textContent = `${totalStars} ⭐`;
+      if (stEl) stEl.textContent = `${streak} hr 🔥`;
+      if (lblEl && barEl && hintEl) {
+        const mod = streak % 7;
+        const pct = streak === 0 ? 0 : (mod === 0 ? 100 : Math.round((mod / 7) * 100));
+        const rem = mod === 0 && streak > 0 ? 0 : 7 - mod;
+        const tier = Math.floor(streak / 7);
+        lblEl.textContent = tier > 0 ? `Lencana Level ${tier} Diraih!` : (streak > 0 ? 'Bagus! Pertahankan ritme' : 'Mulai hari pertama!');
+        barEl.style.width = pct + '%';
+        hintEl.textContent = rem === 0 ? 'Target 7 hari tercapai! 🎉' : `${rem} hari lagi → Lencana Lv.${tier + 1}`;
+      }
+      const ageHint = document.getElementById('v6AgeHint');
+      if (ageHint) {
+        const cur = DAILY_LIST[ui.currentDay - 1];
+        ageHint.textContent = cur ? `Aktif: Tahap ${cur.stageId} (Hr ${cur.day})` : 'Opsional';
+      }
+    }
+
+    function renderSkrining() {
+      const sel = document.getElementById('skriningStageSelect');
+      if (sel && !sel.options.length) {
+        sel.innerHTML = STAGES.map(s => `<option value="${s.id}">Tahap ${s.id} · ${s.name} (${s.range})</option>`).join('');
+        const cur = DAILY_LIST[ui.currentDay - 1];
+        if (cur) sel.value = String(cur.stageId);
+      }
+      const stageId = Number((sel && sel.value) || 1);
+      const st = STAGES.find(s => s.id === stageId) || STAGES[0];
+      const items = MILESTONES_DATA[stageId] || [];
+      let ok = 0, prac = 0, check = 0;
+      const rowsHtml = items.map((text, idx) => {
+        const key = `${stageId}-${idx}`;
+        const val = (app.milestones && app.milestones[key]) || '';
+        if (val === 'ok') ok++;
+        if (val === 'prac') prac++;
+        if (val === 'check') check++;
+        return `
+          <div class="p-3.5 rounded-xl bg-white border border-[#E6E1D8] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <p class="text-xs sm:text-sm font-semibold text-[#1F2933]">${idx + 1}. ${text}</p>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" data-ms-key="${key}" data-ms-val="ok" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${val === 'ok' ? 'bg-[#2F5D50] text-white border-[#2F5D50]' : 'bg-[#FAF8F5] text-[#2F5D50] border-[#D8D2C6] hover:bg-[#E8F1EE]'}">✓ Tercapai</button>
+              <button type="button" data-ms-key="${key}" data-ms-val="prac" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${val === 'prac' ? 'bg-[#B07D22] text-white border-[#B07D22]' : 'bg-[#FAF8F5] text-[#B07D22] border-[#D8D2C6] hover:bg-[#FAF3E3]'}">⏳ Latihan</button>
+              <button type="button" data-ms-key="${key}" data-ms-val="check" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${val === 'check' ? 'bg-[#C46347] text-white border-[#C46347]' : 'bg-[#FAF8F5] text-[#C46347] border-[#D8D2C6] hover:bg-[#FBECE7]'}">⚠️ Cek DSA</button>
+            </div>
+          </div>`;
+      }).join('');
+      const listEl = document.getElementById('skriningList');
+      if (listEl) {
+        listEl.innerHTML = rowsHtml;
+        listEl.querySelectorAll('[data-ms-key]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!app.milestones) app.milestones = {};
+            const k = btn.dataset.msKey;
+            const v = btn.dataset.msVal;
+            app.milestones[k] = app.milestones[k] === v ? '' : v;
+            save();
+            renderSkrining();
+          });
+        });
+      }
+      const sumEl = document.getElementById('skriningSummary');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <span class="font-bold text-[#1F2933]">Tahap ${st.id} · ${st.name} (${st.range})</span>
+          <div class="flex flex-wrap gap-2 font-bold">
+            <span class="text-[#2F5D50]">✓ ${ok}/${items.length} Tercapai</span>
+            <span class="text-[#B07D22]">⏳ ${prac} Latihan</span>
+            <span class="text-[#C46347]">⚠️ ${check} Perlu Cek</span>
+          </div>`;
+      }
+
+      const pcBox = document.getElementById('parentChecklistBox');
+      if (pcBox) {
+        pcBox.innerHTML = PARENT_CHECKS_DATA.map((txt, idx) => {
+          const checked = Array.isArray(app.parentChecks) && app.parentChecks.includes(idx);
+          return `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#FAF8F5] border border-[#EAE4DA] cursor-pointer text-xs">
+              <input type="checkbox" data-pcheck="${idx}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[#2F5D50] w-4 h-4 shrink-0" />
+              <span class="${checked ? 'line-through text-[#7B8794]' : 'text-[#1F2933] font-medium'}">${txt}</span>
+            </label>`;
+        }).join('');
+        pcBox.querySelectorAll('[data-pcheck]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (!Array.isArray(app.parentChecks)) app.parentChecks = [];
+            const id = Number(cb.dataset.pcheck);
+            if (cb.checked && !app.parentChecks.includes(id)) app.parentChecks.push(id);
+            if (!cb.checked) app.parentChecks = app.parentChecks.filter(x => x !== id);
+            save();
+            renderSkrining();
+          });
+        });
+      }
+
+      const gBox = document.getElementById('glossaryGrid');
+      if (gBox) {
+        gBox.innerHTML = GLOSSARY_DATA.map(g => `
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE4DA]">
+            <p class="text-xs font-extrabold text-[#2F5D50]">${g.term}</p>
+            <p class="text-[11px] text-[#435058] mt-0.5 leading-relaxed">${g.desc}</p>
+          </div>`).join('');
+      }
+    }
+
+    // Quiz "Tebak Suara"
+    let quizState = { target: null, options: [], answered: false };
+    function updateQuizBadge() {
+      const b = document.getElementById('quizScoreBadge');
+      if (b) b.textContent = `⭐ Bintang Kuis: ${Number(app.quizStars) || 0}`;
+    }
+    function buildQuizRound() {
+      const f = document.getElementById('audioCatFilter').value;
+      const pool = AUDIO_WORDS.filter(w => f === 'all' || w.cat === f);
+      if (pool.length < 3) return;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const others = AUDIO_WORDS.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 2);
+      const options = [target, ...others].sort(() => Math.random() - 0.5);
+      quizState = { target, options, answered: false };
+      const fb = document.getElementById('quizFeedback');
+      if (fb) { fb.textContent = 'Dengarkan suaranya, lalu ketuk 1 gambar yang tepat!'; fb.className = 'text-xs sm:text-sm font-bold text-[#5C6B73] min-h-[20px]'; }
+      const box = document.getElementById('quizOptions');
+      if (box) {
+        box.innerHTML = options.map(o => `
+          <button type="button" data-qopt="${o.id}" class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#E6E1D8] hover:border-[#2F5D50] active:scale-95 transition flex flex-col items-center gap-1.5">
+            <span class="text-4xl sm:text-5xl">${o.emoji}</span>
+            <span class="text-[11px] font-bold text-[#5C6B73]">?</span>
+          </button>`).join('');
+        box.querySelectorAll('[data-qopt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (quizState.answered || !quizState.target) return;
+            const pick = btn.dataset.qopt;
+            if (pick === quizState.target.id) {
+              quizState.answered = true;
+              btn.classList.remove('border-[#E6E1D8]');
+              btn.classList.add('border-[#2F5D50]', 'bg-[#E8F1EE]');
+              btn.querySelector('span:last-child').textContent = quizState.target.id;
+              app.quizStars = (Number(app.quizStars) || 0) + 5;
+              save();
+              updateQuizBadge();
+              updateV6TodayBar();
+              if (fb) {
+                fb.textContent = `Hebat! Itu ${quizState.target.id} (${quizState.target.en}) · +5 ⭐`;
+                fb.className = 'text-xs sm:text-sm font-extrabold text-[#2F5D50] min-h-[20px]';
+              }
+              playChime();
+            } else {
+              btn.classList.add('border-[#C46347]', 'bg-[#FBECE7]');
+              if (fb) {
+                fb.textContent = 'Belum tepat, yuk ketuk Putar Suara dan coba lagi!';
+                fb.className = 'text-xs sm:text-sm font-bold text-[#C46347] min-h-[20px]';
+              }
+              setTimeout(() => btn.classList.remove('border-[#C46347]', 'bg-[#FBECE7]'), 650);
+            }
+          });
+        });
+      }
+      updateQuizBadge();
+    }
+
     function openDrawer() {
       const dr = document.getElementById('menuDrawer');
       if (!dr) return;
@@ -1577,7 +1916,8 @@
       if (t === 'tantrum') renderTantrum();
       if (t === 'recipes') renderRecipes();
       if (t === 'scripts') renderScripts();
-      if (t === 'audio') renderAudio();
+      if (t === 'audio') { renderAudio(); updateQuizBadge(); }
+      if (t === 'skrining') renderSkrining();
       if (t === 'profile') renderProfile();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1636,6 +1976,7 @@
         </button>
       `;
       document.getElementById('todayToggleBtn').addEventListener('click', () => toggleDay(it.day));
+      updateV6TodayBar();
     }
 
     function renderStagePills() {
@@ -1928,7 +2269,7 @@
         r.onload = ev => {
           try {
             const p = JSON.parse(ev.target.result);
-            app = { name: p.name || '', dob: p.dob || '', done: p.done || [], notes: p.notes || {}, tantrums: p.tantrums || [] };
+            app = { name: p.name || '', dob: p.dob || '', done: p.done || [], notes: p.notes || {}, tantrums: p.tantrums || [], milestones: p.milestones || {}, parentChecks: p.parentChecks || [], quizStars: Number(p.quizStars) || 0 };
             save(); ui.currentDay = getBabyDay(); renderProfile(); toast('Backup dipulihkan!');
           } catch (err) { toast('File backup tidak valid.'); }
         };
@@ -1980,7 +2321,75 @@
 
       document.getElementById('recipeFilter').addEventListener('change', renderRecipes);
       document.getElementById('scriptFilter').addEventListener('change', renderScripts);
-      document.getElementById('audioCatFilter').addEventListener('change', renderAudio);
+      document.getElementById('audioCatFilter').addEventListener('change', () => { renderAudio(); if (!document.getElementById('audioQuizBox').classList.contains('hidden')) buildQuizRound(); });
+
+      // V6 listeners
+      const quickAgeBtn = document.getElementById('v6QuickAgeBtn');
+      if (quickAgeBtn) quickAgeBtn.addEventListener('click', () => {
+        const months = Number(document.getElementById('v6QuickAgeSelect').value);
+        if (!months) { toast('Pilih tahap usia Si Kecil terlebih dahulu.'); return; }
+        const estDay = Math.min(1000, Math.max(1, Math.round((months - 1) * 30.4) + 1));
+        const d = new Date();
+        d.setDate(d.getDate() - (estDay - 1));
+        app.dob = d.toISOString().slice(0, 10);
+        save();
+        ui.currentDay = estDay;
+        renderToday();
+        toast(`Usia diatur! Lompat ke Hari ke-${estDay}.`);
+      });
+
+      const scrSel = document.getElementById('skriningStageSelect');
+      if (scrSel) scrSel.addEventListener('change', renderSkrining);
+      const copyScr = document.getElementById('copySkriningBtn');
+      if (copyScr) copyScr.addEventListener('click', () => {
+        const sid = Number((document.getElementById('skriningStageSelect') || {}).value || 1);
+        const st = STAGES.find(s => s.id === sid) || STAGES[0];
+        const items = MILESTONES_DATA[sid] || [];
+        const lines = [`Ringkasan Skrining Milestone — ${app.name || 'Si Kecil'} (Tahap ${st.id}: ${st.name}, ${st.range})`];
+        items.forEach((t, i) => {
+          const v = (app.milestones || {})[`${sid}-${i}`] || '';
+          const lbl = v === 'ok' ? 'Tercapai' : v === 'prac' ? 'Masih Latihan' : v === 'check' ? 'Perlu Cek DSA' : 'Belum Diisi';
+          lines.push(`${i + 1}. [${lbl}] ${t}`);
+        });
+        const txt = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast('Ringkasan disalin! Siap dibawa ke Posyandu/DSA.')).catch(() => toast('Gagal menyalin otomatis.'));
+        } else {
+          toast('Salin manual belum didukung browser ini.');
+        }
+      });
+
+      const mCards = document.getElementById('audioModeCardsBtn');
+      const mQuiz = document.getElementById('audioModeQuizBtn');
+      const qBox = document.getElementById('audioQuizBox');
+      const aGrid = document.getElementById('audioGrid');
+      if (mCards && mQuiz && qBox && aGrid) {
+        mCards.addEventListener('click', () => {
+          qBox.classList.add('hidden'); aGrid.classList.remove('hidden');
+          mCards.classList.add('bg-white', 'text-[#1F2933]', 'shadow-xs'); mCards.classList.remove('text-[#5C6B73]');
+          mQuiz.classList.remove('bg-white', 'text-[#1F2933]', 'shadow-xs'); mQuiz.classList.add('text-[#5C6B73]');
+        });
+        mQuiz.addEventListener('click', () => {
+          aGrid.classList.add('hidden'); qBox.classList.remove('hidden');
+          mQuiz.classList.add('bg-white', 'text-[#1F2933]', 'shadow-xs'); mQuiz.classList.remove('text-[#5C6B73]');
+          mCards.classList.remove('bg-white', 'text-[#1F2933]', 'shadow-xs'); mCards.classList.add('text-[#5C6B73]');
+          if (!quizState.target) buildQuizRound();
+        });
+      }
+      const qPlay = document.getElementById('quizPlayBtn');
+      if (qPlay) qPlay.addEventListener('click', () => {
+        if (!quizState.target) buildQuizRound();
+        const lang = (document.getElementById('quizLangSelect') || {}).value || 'id-ID';
+        const txt = lang === 'en-US' ? quizState.target.en : quizState.target.id;
+        speakWord(txt, lang, '');
+      });
+      const qNext = document.getElementById('quizNextBtn');
+      if (qNext) qNext.addEventListener('click', () => {
+        buildQuizRound();
+        const lang = (document.getElementById('quizLangSelect') || {}).value || 'id-ID';
+        const txt = lang === 'en-US' ? quizState.target.en : quizState.target.id;
+        speakWord(txt, lang, '');
+      });
 
       renderToday();
       if (typeof lucide !== 'undefined') lucide.createIcons();
