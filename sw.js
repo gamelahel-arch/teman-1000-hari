@@ -1,5 +1,5 @@
-const CACHE = 'teman-1000-hari-v3';
-const ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon.svg', './Printable_Pack_Stimulasi_1000_Hari.pdf'];
+const CACHE = 'teman-1000-hari-v4';
+const ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon.svg', './Printable_Pack_Stimulasi_1000_Hari.pdf', './Buku_Kerja_Worksheet_dan_Bahan_Ajar_0_33_Bulan.pdf'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();

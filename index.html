@@ -88,6 +88,15 @@
         <button data-tab="tantrum" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-white border border-[#E6E1D8] text-[#435058]">
           <i data-lucide="activity" class="w-4 h-4"></i> Tantrum 7 Hari
         </button>
+        <button data-tab="recipes" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-white border border-[#E6E1D8] text-[#435058]">
+          <i data-lucide="utensils" class="w-4 h-4"></i> Resep MPASI
+        </button>
+        <button data-tab="scripts" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-white border border-[#E6E1D8] text-[#435058]">
+          <i data-lucide="message-square-heart" class="w-4 h-4"></i> Script Dialog
+        </button>
+        <button data-tab="audio" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-white border border-[#E6E1D8] text-[#435058]">
+          <i data-lucide="volume-2" class="w-4 h-4"></i> Dengar &amp; Tiru
+        </button>
         <button data-tab="profile" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-white border border-[#E6E1D8] text-[#435058]">
           <i data-lucide="user-circle" class="w-4 h-4"></i> Profil &amp; Data
         </button>
@@ -200,12 +209,13 @@
       <div class="card p-5 sm:p-6 bg-[#E8F1EE]/60 border-[#C7DDD6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#2F5D50] text-white">Sudah Disiapkan Siap Cetak A4</span>
-            <a href="./Printable_Pack_Stimulasi_1000_Hari.pdf" download class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#C46347] hover:bg-[#AE543A] text-white transition">Unduh PDF (10 Hal)</a>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#2F5D50] text-white">2 Paket PDF · Total 22 Hal A4</span>
+            <a href="./Printable_Pack_Stimulasi_1000_Hari.pdf" download class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#C46347] hover:bg-[#AE543A] text-white transition">Unduh Pack 1: Kartu (10 Hal)</a>
+            <a href="./Buku_Kerja_Worksheet_dan_Bahan_Ajar_0_33_Bulan.pdf" download class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-[#2F5D50] hover:bg-[#24493E] text-white transition">Unduh Pack 2: Workbook (12 Hal)</a>
           </div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2933] mt-2">Printable_Pack_Stimulasi_1000_Hari.pdf</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2933] mt-2">Pusat Bahan Ajar, Kartu &amp; Worksheet Siap Cetak</h2>
           <p class="text-xs sm:text-sm text-[#435058] mt-1">
-            Dokumen PDF vektor <strong>10 halaman A4 siap print &amp; gunting</strong> sudah dibuat bersamaan dengan aplikasi ini (cek file PDF di percakapan). Rekomendasi kertas: <strong>Art Carton 230–260 gsm</strong>, gunting sesuai garis putus-putus, bulatkan sudut kartu.
+            <strong>Pack 1 (10 hal):</strong> kartu kontras B&amp;W &amp; merah, bentuk/warna, emosi, angka CPA, hewan bilingual, tantrum 7 hari, papan rutinitas. <strong>Pack 2 (12 hal):</strong> worksheet tracing, gunting, bayangan, pola ABAB, cari &amp; hitung, playdough mat 1–5, peta perjalanan, kalender Montessori 30 hari, 12 resep &amp; 12 script dialog!
           </p>
         </div>
       </div>
@@ -319,6 +329,61 @@
           </div>
         </div>
       </div>
+    </section>
+
+
+    <!-- TAB: RESEP MPASI & ANTI-GTM -->
+    <section id="tab-recipes" class="hidden space-y-4 fade-in">
+      <div class="card p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2933]">20 Resep MPASI Bergizi &amp; Anti-GTM (6–33 Bulan)</h2>
+          <p class="text-xs sm:text-sm text-[#5C6B73]">Prinsip <strong>IDAI &amp; Kemenkes RI</strong>: menu lengkap 4 unsur (karbo + protein hewani + sayur + lemak sehat). Tanpa garam/gula tambahan untuk usia &lt;12 bulan.</p>
+        </div>
+        <select id="recipeFilter" class="px-3 py-2 rounded-xl border border-[#D8D2C6] text-xs font-semibold bg-white">
+          <option value="all">Semua Usia (20 Resep)</option>
+          <option value="6-8">6–8 Bulan (Lumat/Halus)</option>
+          <option value="9-11">9–11 Bulan (Cincang/Tim)</option>
+          <option value="12+">12+ Bulan / Anti-GTM</option>
+        </select>
+      </div>
+      <div id="recipesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB: SCRIPT DIALOG -->
+    <section id="tab-scripts" class="hidden space-y-4 fade-in">
+      <div class="card p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2933]">18 Script Dialog Siap Pakai (Kata Demi Kata)</h2>
+          <p class="text-xs sm:text-sm text-[#5C6B73]">Kalimat tenang untuk momen sulit: validasi perasaan anak dulu, lalu beri batas jelas tanpa bentakan.</p>
+        </div>
+        <select id="scriptFilter" class="px-3 py-2 rounded-xl border border-[#D8D2C6] text-xs font-semibold bg-white">
+          <option value="all">Semua Situasi (18 Script)</option>
+          <option value="Tantrum">Tantrum &amp; Marah</option>
+          <option value="Transisi">Transisi &amp; Rutinitas</option>
+          <option value="GTM">Makan &amp; GTM</option>
+          <option value="Emosi">Cemas &amp; Emosi</option>
+        </select>
+      </div>
+      <div id="scriptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB: DENGAR & TIRU (AUDIO BILINGUAL) -->
+    <section id="tab-audio" class="hidden space-y-4 fade-in">
+      <div class="card p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2933]">Dengar &amp; Tiru (Kartu Kata Bersuara ID / EN)</h2>
+          <p class="text-xs sm:text-sm text-[#5C6B73]">Ketuk tombol suara untuk mendengar pelafalan asli bahasa <strong>Indonesia</strong> dan <strong>Inggris</strong> (tanpa iklan, suara langsung dari perangkat).</p>
+        </div>
+        <select id="audioCatFilter" class="px-3 py-2 rounded-xl border border-[#D8D2C6] text-xs font-semibold bg-white">
+          <option value="all">Semua Kategori (36 Kata)</option>
+          <option value="Hewan">Hewan</option>
+          <option value="Buah">Buah</option>
+          <option value="Tubuh">Bagian Tubuh</option>
+          <option value="Rumah">Benda Rumah</option>
+          <option value="Emosi">Perasaan</option>
+        </select>
+      </div>
+      <div id="audioGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </section>
 
     <!-- TAB 6: PROFIL & DATA -->
@@ -1189,6 +1254,133 @@
       clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
+
+    // =========================================================================
+    // COMMERCIAL V3 DATA: 20 RESEP MPASI, 18 SCRIPT DIALOG, 36 KATA AUDIO
+    // =========================================================================
+    const RECIPES_DATA = [
+      { age: '6-8', title: 'Bubur Tim Ayam Wortel', tag: 'Protein Hewani · Vit A', ing: 'Beras 2 sdm, ayam cincang 50g, wortel kecil, kaldu ayam tanpa garam, ½ sdt olive oil.', step: 'Masak beras & ayam dengan kaldu hingga lembut, masukkan wortel, saring/lumatkan kental lalu tambahkan olive oil.' },
+      { age: '6-8', title: 'Bubur Hati Ayam Labu', tag: 'Zat Besi Tinggi', ing: 'Beras merah 2 sdm, hati ayam matang 20g, labu kuning kukus 30g, mentega tawar ½ sdt.', step: 'Kukus hati ayam hingga matang sempurna, blender bersama bubur beras merah & labu, saring halus.' },
+      { age: '6-8', title: 'Bubur Ikan Patin Tomat', tag: 'Omega-3 Lokal · Vit C', ing: 'Bubur beras 55g, ikan patin tanpa duri 25g, tomat 20g, labu siam 15g, minyak kelapa 4g.', step: 'Kukus patin dengan bawang/daun jeruk aromatik, pisahkan duri, lumatkan bersama bubur, tomat & labu siam.' },
+      { age: '6-8', title: 'Bubur Salmon Brokoli', tag: 'DHA · Perkembangan Otak', ing: 'Bubur beras 55g, salmon kukus 25g, kuntum brokoli lunak 20g, unsalted butter 4g.', step: 'Ambil kuntum brokoli bagian atas saja, haluskan bersama salmon & bubur beras hingga kental lembut.' },
+      { age: '6-8', title: 'Bubur Kentang Ikan Kembung', tag: 'Omega-3 Ekonomis', ing: 'Kentang kukus 60g, ikan kembung fillet 25g, wortel parut 15g, minyak zaitun ½ sdt.', step: 'Kukus ikan & kentang hingga empuk, lumatkan bersama wortel parut dan tambahkan minyak zaitun.' },
+      { age: '6-8', title: 'Puree Alpukat Telur Kuning', tag: 'Lemak Baik · BB Booster', ing: 'Alpukat matang ¼ buah, 1 kuning telur rebus matang, sedikit ASI/air hangat.', step: 'Haluskan alpukat dan kuning telur rebus sampai lembut creamy; tambahkan ASI bila terlalu kental.' },
+      { age: '9-11', title: 'Nasi Tim Ikan Lele Bayam', tag: 'Omega-3 & Zat Besi', ing: 'Nasi tim 60g, lele kukus tanpa duri 30g, tempe 15g, bayam cincang 15g, minyak kelapa 4g.', step: 'Suwir kecil daging lele tanpa duri, masak bersama nasi tim, tempe lumat, dan bayam cincang.' },
+      { age: '9-11', title: 'Nasi Tim Daging Sapi Labu', tag: 'Zat Besi Heme · Santan', ing: 'Nasi putih 50g, daging sapi cincang 20g, labu kuning 30g, santan 8g.', step: 'Masak daging sapi hingga empuk, campur dengan nasi, labu kuning & santan hingga bertekstur tim.' },
+      { age: '9-11', title: 'Bubur Tuna Telur Puyuh', tag: 'Kolin · Protein Lengkap', ing: 'Nasi 60g, tuna fillet 30g, 3 telur puyuh, wortel parut 15g, tomat, minyak kelapa.', step: 'Tumis sebentar tuna & telur puyuh, masukkan nasi + kaldu + wortel + tomat hingga mengental lembut.' },
+      { age: '9-11', title: 'Bubur Ayam Hati Sapi', tag: 'Anti-Anemia · Booster BB', ing: 'Beras 50g, ayam cincang 20g, hati sapi 15g, tomat 20g, minyak kelapa ½ sdt.', step: 'Cukup sajikan 1–2x/minggu; masak hati sapi matang, cincang halus bersama ayam & tomat.' },
+      { age: '12+', title: 'Stik Ubi Ayam Keju', tag: 'Anti-GTM · Finger Food', ing: 'Ubi kukus 60g, ayam giling 30g, keju parut, sedikit tepung oat.', step: 'Campur semua bahan, bentuk stik seukuran jari anak, lalu panggang atau airfry hingga matang.' },
+      { age: '12+', title: 'Nugget Tempe Ayam Sayur', tag: 'Anti-GTM · Protein Ganda', ing: 'Tempe kukus, ayam giling, wortel parut, 1 telur, tepung roti.', step: 'Haluskan bahan, cetak kotak kecil, kukus 15 menit lalu goreng ringan dengan sedikit minyak.' },
+      { age: '12+', title: 'Sup Bola Ayam Telur Puyuh', tag: 'Berkuah · Keluarga', ing: 'Bola ayam giling, telur puyuh rebus, kentang dadu, wortel, bawang putih.', step: 'Rebus kaldu wangi bawang putih, masukkan bola ayam & sayur hingga empuk.' },
+      { age: '12+', title: 'Pasta Ayam Kembang Kol', tag: 'Anti-GTM · Tekstur Seru', ing: 'Pasta matang 55g, ayam cincang 20g, kembang kol rebus 25g, minyak zaitun/keju.', step: 'Tumis ayam cincang, masukkan pasta & kembang kol lembut, taburi keju parut.' },
+      { age: '12+', title: 'Pancake Pisang Oat Telur', tag: 'Camilan BB Booster', ing: '1 pisang matang lumat, 1 butir telur, 2 sdm oat halus.', step: 'Kocok rata, panggang di teflon api kecil tanpa minyak berlebih hingga kecokelatan.' },
+      { age: '12+', title: 'Nasi Ikan Kuah Kuning', tag: 'Makanan Keluarga', ing: 'Nasi lembek, ikan kakap/patin, kunyit, sereh, daun jeruk, tomat.', step: 'Masak kuah kuning aromatik tidak pedas, masukkan ikan & tomat sampai matang merata.' },
+      { age: '12+', title: 'Bola-Bola Kentang Daging', tag: 'Finger Food · Zat Besi', ing: 'Kentang kukus tumbuk, daging sapi cincang matang, sedikit keju.', step: 'Isi kentang dengan daging cincang, bulatkan lalu panggang sebentar sampai kokoh dipegang.' },
+      { age: '12+', title: 'Omelet Bayam Keju Mini', tag: 'Sarapan Cepat 5 Mnt', ing: '2 butir telur, daun bayam cincang halus, keju parut, butter.', step: 'Kocok rata lalu dadar di teflon mini, potong persegi agar mudah dijumput anak.' },
+      { age: '12+', title: 'Puding Roti Pisang Susu', tag: 'Snack Tinggi Kalori', ing: 'Roti tawar sobek, pisang lumat, susu full cream (12+ bln), 1 telur.', step: 'Rendam roti di campuran susu-telur-pisang lalu kukus 15 menit sampai set.' },
+      { age: '12+', title: 'Soto Ayam Bening Mini', tag: 'Kuah Hangat · Nafsu Makan', ing: 'Suwiran ayam, soun/nasi, daun bawang, kunyit & bawang putih tumis.', step: 'Sajikan hangat tanpa garam berlebih; pisahkan suwiran ayam untuk dijumput sendiri.' }
+    ];
+
+    const SCRIPTS_DATA = [
+      { cat: 'Tantrum', title: 'Tantrum di Tempat Umum', say: '“Kamu kecewa ya karena tidak jadi beli mainan itu. Mama/Papa di sini menemani sampai tenang.”', avoid: 'Jangan bilang: “Jangan malu-maluin, diam sekarang!”' },
+      { cat: 'Emosi', title: 'Tidak Mau Ditinggal Bekerja', say: '“Mama pergi kerja sebentar, nanti pulang pas sore. Sekarang peluk erat dulu ya, dadah!”', avoid: 'Jangan pergi diam-diam (bikin cemas berpisah makin berat).' },
+      { cat: 'Tantrum', title: 'Anak Marah & Memukul', say: '“Kamu boleh marah, tapi tidak boleh memukul. Tangan untuk sayang atau pukul bantal ini.”', avoid: 'Jangan balas memukul atau membentak keras.' },
+      { cat: 'Transisi', title: 'Menolak Mandi', say: '“Dua menit lagi mandi ya. Mau bawa bebek atau cangkir warna biru ke kamar mandi?”', avoid: 'Jangan langsung menggendong paksa tanpa aba-aba.' },
+      { cat: 'GTM', title: 'GTM / Menutup Mulut Saat Makan', say: '“Perutmu belum lapar ya? Boleh istirahat dulu, kita makan lagi nanti di jam makan berikutnya.”', avoid: 'Jangan memaksa menyuap atau sambil menyalakan YouTube.' },
+      { cat: 'Tantrum', title: 'Rebutan Mainan dengan Kakak/Teman', say: '“Kakak masih pakai sekarang. Kita tunggu giliran sambil main balok ini dulu yuk.”', avoid: 'Jangan langsung merampas dari anak yang sedang memakai.' },
+      { cat: 'Transisi', title: 'Drama Jam Tidur (Bedtime)', say: '“Tubuhmu sudah capek. Mau baca 1 buku hewan atau nyanyi 1 lagu dulu sebelum tidur?”', avoid: 'Jangan mengancam “kalau gak tidur nanti ada hantu”.' },
+      { cat: 'Transisi', title: 'Minta HP / Gadget Terus', say: '“Waktu layar sudah habis ya. Sekarang waktunya main bola atau lukis air di teras!”', avoid: 'Jangan mengambil HP sambil marah tanpa aktivitas pengganti.' },
+      { cat: 'Emosi', title: 'Takut Suara Keras / Gelap', say: '“Suara itu bikin kamu kaget ya? Sini peluk, Mama/Papa ada di sini, aman kok.”', avoid: 'Jangan mengejek “kok gitu aja takut, cengeng”.' },
+      { cat: 'Transisi', title: 'Menolak Membereskan Mainan', say: '“Yuk balapan 1 menit! Kamu masukkan balok, Mama masukkan buku ke keranjang!”', avoid: 'Jangan menyuruh sendirian saat anak terlihat kewalahan.' },
+      { cat: 'Emosi', title: 'Frustrasi Puzzle / Mainan Gagal', say: '“Susah ya memasangnya? Kamu sudah coba keras sekali. Mau dicoba pelan bareng?”', avoid: 'Jangan langsung mengambil alih dan menyelesaikan semuanya.' },
+      { cat: 'GTM', title: 'Hanya Mau Makan Satu Jenis Lauk', say: '“Kamu suka sekali ayam ya. Di piring tetap ada sedikit brokoli kalau nanti mau coba cium atau sentuh.”', avoid: 'Jangan memaksa habis semua sayuran dalam 1 suapan.' },
+      { cat: 'Tantrum', title: 'Merengek Tanpa Kata Jelas', say: '“Mama kurang paham kalau merengek. Coba bilang pakai suara tenang: ‘mau air’.”', avoid: 'Jangan langsung menebak & menuruti teriakan.' },
+      { cat: 'Transisi', title: 'Menolak Sikat Gigi', say: '“Kita sikat gigi depan dulu, terus gigit-gigit sikatnya. Aaaa seperti singa!”', avoid: 'Jangan menggosok terlalu keras atau terburu-buru.' },
+      { cat: 'Emosi', title: 'Cemburu pada Adik Baru', say: '“Kamu juga butuh waktu berdua sama Mama. Habis adik tidur, kita susun menara bareng ya.”', avoid: 'Jangan bilang “kan kamu sudah besar, harus ngalah”.' },
+      { cat: 'GTM', title: 'Melempar Makanan ke Lantai', say: '“Makanan bukan untuk dilempar. Kalau sudah selesai makan, taruh di meja seperti ini ya.”', avoid: 'Jangan tertawa atau berteriak heboh (memicu pengulangan).' },
+      { cat: 'Transisi', title: 'Pulang dari Taman Bermain', say: '“Tiga kali perosotan lagi lalu kita pulang. Dadah perosotan, sampai ketemu besok!”', avoid: 'Jangan mematikan waktu main secara tiba-tiba.' },
+      { cat: 'Emosi', title: 'Menangis Saat Jatuh Ringan', say: '“Kaget ya tadi jatuh? Sini Mama elus lututnya. Kalau sudah enakan, kita jalan lagi yuk.”', avoid: 'Jangan langsung menyalahkan lantai (“lantainya nakal!”).' }
+    ];
+
+    const AUDIO_WORDS = [
+      { cat: 'Hewan', emoji: '🐱', id: 'Kucing', en: 'Cat' }, { cat: 'Hewan', emoji: '🐶', id: 'Anjing', en: 'Dog' },
+      { cat: 'Hewan', emoji: '🐮', id: 'Sapi', en: 'Cow' }, { cat: 'Hewan', emoji: '🦆', id: 'Bebek', en: 'Duck' },
+      { cat: 'Hewan', emoji: '🐔', id: 'Ayam', en: 'Chicken' }, { cat: 'Hewan', emoji: '🐦', id: 'Burung', en: 'Bird' },
+      { cat: 'Hewan', emoji: '🐟', id: 'Ikan', en: 'Fish' }, { cat: 'Hewan', emoji: '🐸', id: 'Katak', en: 'Frog' },
+      { cat: 'Buah', emoji: '🍎', id: 'Apel', en: 'Apple' }, { cat: 'Buah', emoji: '🍌', id: 'Pisang', en: 'Banana' },
+      { cat: 'Buah', emoji: '🍊', id: 'Jeruk', en: 'Orange' }, { cat: 'Buah', emoji: '🍉', id: 'Semangka', en: 'Watermelon' },
+      { cat: 'Buah', emoji: '🥭', id: 'Mangga', en: 'Mango' }, { cat: 'Buah', emoji: '🍓', id: 'Stroberi', en: 'Strawberry' },
+      { cat: 'Buah', emoji: '🥑', id: 'Alpukat', en: 'Avocado' }, { cat: 'Buah', emoji: '🍇', id: 'Anggur', en: 'Grapes' },
+      { cat: 'Tubuh', emoji: '👀', id: 'Mata', en: 'Eyes' }, { cat: 'Tubuh', emoji: '👃', id: 'Hidung', en: 'Nose' },
+      { cat: 'Tubuh', emoji: '👄', id: 'Mulut', en: 'Mouth' }, { cat: 'Tubuh', emoji: '👂', id: 'Telinga', en: 'Ears' },
+      { cat: 'Tubuh', emoji: '✋', id: 'Tangan', en: 'Hand' }, { cat: 'Tubuh', emoji: '🦶', id: 'Kaki', en: 'Foot' },
+      { cat: 'Tubuh', emoji: '🦷', id: 'Gigi', en: 'Teeth' }, { cat: 'Tubuh', emoji: '❤️', id: 'Hati', en: 'Heart' },
+      { cat: 'Rumah', emoji: '🥄', id: 'Sendok', en: 'Spoon' }, { cat: 'Rumah', emoji: '🥛', id: 'Gelas', en: 'Cup' },
+      { cat: 'Rumah', emoji: '📚', id: 'Buku', en: 'Book' }, { cat: 'Rumah', emoji: '🛏️', id: 'Kasur', en: 'Bed' },
+      { cat: 'Rumah', emoji: '⚽', id: 'Bola', en: 'Ball' }, { cat: 'Rumah', emoji: '🚗', id: 'Mobil', en: 'Car' },
+      { cat: 'Emosi', emoji: '😊', id: 'Senang', en: 'Happy' }, { cat: 'Emosi', emoji: '😢', id: 'Sedih', en: 'Sad' },
+      { cat: 'Emosi', emoji: '😠', id: 'Marah', en: 'Angry' }, { cat: 'Emosi', emoji: '😲', id: 'Kaget', en: 'Surprised' },
+      { cat: 'Emosi', emoji: '😨', id: 'Takut', en: 'Scared' }, { cat: 'Emosi', emoji: '😴', id: 'Mengantuk', en: 'Sleepy' }
+    ];
+
+    function speakWord(text, lang) {
+      try {
+        if (!('speechSynthesis' in window)) { toast('Browser tidak mendukung suara otomatis.'); return; }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function renderRecipes() {
+      const f = document.getElementById('recipeFilter').value;
+      const items = RECIPES_DATA.filter(r => f === 'all' || r.age === f);
+      document.getElementById('recipesGrid').innerHTML = items.map(r => `
+        <article class="card p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${r.age === '12+' ? 'bg-[#FBECE7] text-[#C46347]' : 'bg-[#E8F1EE] text-[#2F5D50]'}">${r.age} bln</span>
+            <span class="text-[11px] font-semibold text-[#5C6B73]">${r.tag}</span>
+          </div>
+          <h4 class="text-sm font-bold text-[#1F2933]">${r.title}</h4>
+          <p class="text-xs text-[#435058]"><strong>Bahan:</strong> ${r.ing}</p>
+          <p class="text-xs text-[#5C6B73]"><strong>Cara buat:</strong> ${r.step}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderScripts() {
+      const f = document.getElementById('scriptFilter').value;
+      const items = SCRIPTS_DATA.filter(s => f === 'all' || s.cat === f);
+      document.getElementById('scriptsGrid').innerHTML = items.map(s => `
+        <article class="card p-4 space-y-2">
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F1EE] text-[#2F5D50]">${s.cat}</span>
+          <h4 class="text-sm font-bold text-[#1F2933]">${s.title}</h4>
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE4DA] text-xs font-medium text-[#1F2933] italic">${s.say}</div>
+          <p class="text-[11px] text-[#B34B30] font-semibold">${s.avoid}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderAudio() {
+      const f = document.getElementById('audioCatFilter').value;
+      const items = AUDIO_WORDS.filter(w => f === 'all' || w.cat === f);
+      document.getElementById('audioGrid').innerHTML = items.map((w, i) => `
+        <div class="card p-4 flex flex-col items-center text-center gap-2">
+          <span class="text-4xl">${w.emoji}</span>
+          <div>
+            <p class="text-sm font-extrabold text-[#1F2933]">${w.id}</p>
+            <p class="text-xs text-[#5C6B73]">${w.en}</p>
+          </div>
+          <div class="flex gap-1.5 w-full">
+            <button data-say="${w.id}" data-lang="id-ID" class="flex-1 py-1.5 rounded-lg bg-[#E8F1EE] hover:bg-[#D7E7E2] text-[#2F5D50] text-[11px] font-bold">🔊 ID</button>
+            <button data-say="${w.en}" data-lang="en-US" class="flex-1 py-1.5 rounded-lg bg-[#FBECE7] hover:bg-[#F5DDD5] text-[#C46347] text-[11px] font-bold">🔊 EN</button>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speakWord(b.dataset.say, b.dataset.lang)));
+    }
+
     function switchTab(t) {
       ui.tab = t;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
@@ -1199,6 +1391,9 @@
       if (t === 'kits') renderKits();
       if (t === 'printables') renderPrintables();
       if (t === 'tantrum') renderTantrum();
+      if (t === 'recipes') renderRecipes();
+      if (t === 'scripts') renderScripts();
+      if (t === 'audio') renderAudio();
       if (t === 'profile') renderProfile();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1469,6 +1664,14 @@
         ws3['!cols'] = [{wch:10},{wch:8},{wch:28},{wch:40},{wch:36}];
         XLSX.utils.book_append_sheet(wb, ws3, 'Tantrum 7 Hari');
 
+        const ws4 = XLSX.utils.json_to_sheet(RECIPES_DATA.map(r => ({ 'Usia': r.age + ' bln', 'Nama Menu': r.title, 'Fokus Gizi': r.tag, 'Bahan': r.ing, 'Cara Buat': r.step })));
+        ws4['!cols'] = [{wch:10},{wch:28},{wch:22},{wch:44},{wch:48}];
+        XLSX.utils.book_append_sheet(wb, ws4, 'Resep MPASI');
+
+        const ws5 = XLSX.utils.json_to_sheet(SCRIPTS_DATA.map(sc => ({ 'Kategori': sc.cat, 'Situasi': sc.title, 'Ucapkan': sc.say, 'Hindari': sc.avoid })));
+        ws5['!cols'] = [{wch:12},{wch:28},{wch:48},{wch:36}];
+        XLSX.utils.book_append_sheet(wb, ws5, 'Script Dialog');
+
         XLSX.writeFile(wb, `teman_1000_hari_${safeName}.xlsx`);
         toast('File Excel (.xlsx) 3 sheet berhasil diunduh!');
         return;
@@ -1573,6 +1776,10 @@
         refreshSyncUI();
         toast('Sinkronisasi diputus. Mode lokal aktif.');
       });
+
+      document.getElementById('recipeFilter').addEventListener('change', renderRecipes);
+      document.getElementById('scriptFilter').addEventListener('change', renderScripts);
+      document.getElementById('audioCatFilter').addEventListener('change', renderAudio);
 
       renderToday();
       if (typeof lucide !== 'undefined') lucide.createIcons();
