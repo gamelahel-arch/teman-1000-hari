@@ -1,5 +1,5 @@
-const CACHE = 'teman-1000-hari-v7';
-const ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon.svg', './hero.jpg', './Printable_Pack_Stimulasi_1000_Hari.pdf', './Buku_Kerja_Worksheet_dan_Bahan_Ajar_0_33_Bulan.pdf'];
+const CACHE = 'teman-1000-hari-v8';
+const ASSETS = ['./', './index.html', './promo.html', './config.js', './manifest.json', './icon.svg', './hero.jpg', './Printable_Pack_Stimulasi_1000_Hari.pdf', './Buku_Kerja_Worksheet_dan_Bahan_Ajar_0_33_Bulan.pdf'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(e.request)));
     return;
   }
-  if (url.includes('/audio/id/') && url.endsWith('.mp3')) {
+  if (url.includes('/audio/') && url.endsWith('.mp3')) {
     e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
       if (res && res.ok) {
         const copy = res.clone();

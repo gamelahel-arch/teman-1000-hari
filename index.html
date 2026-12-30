@@ -187,6 +187,19 @@
           <input id="noteInput" type="text" placeholder="Catat respons / momen seru bayi hari ini..." class="flex-1 px-3 py-2 rounded-xl border border-[#D8D2C6] text-xs sm:text-sm bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2F5D50]" />
           <button id="saveNoteBtn" class="px-4 py-2 rounded-xl bg-[#1F2933] text-white text-xs font-semibold hover:bg-[#33414A]">Simpan Catatan</button>
         </div>
+        <div id="v7PhotoJournalBox" class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <label for="v7PhotoInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F3EFE8] hover:bg-[#E7E1D6] text-[#1F2933] text-xs font-bold transition">
+              📷 Tambah Foto Momen
+            </label>
+            <input id="v7PhotoInput" type="file" accept="image/*" class="hidden" />
+            <span class="text-[11px] text-[#7B8794]">Tersimpan ringan di perangkat ini</span>
+          </div>
+          <button id="v7RemovePhotoBtn" type="button" class="hidden text-[11px] font-bold text-[#C46347] hover:underline">Hapus foto hari ini</button>
+        </div>
+        <div id="v7PhotoPreviewWrap" class="hidden pt-1">
+          <img id="v7PhotoPreview" src="" alt="Foto momen hari ini" class="max-h-52 rounded-xl border border-[#E6E1D8] object-cover shadow-xs" />
+        </div>
       </div>
     </section>
 
@@ -415,12 +428,15 @@
           <p class="text-xs sm:text-sm text-[#5C6B73]">Ketuk tombol suara untuk mendengar pelafalan asli bahasa <strong>Indonesia</strong> dan <strong>Inggris</strong> (tanpa iklan, suara langsung dari perangkat).</p>
         </div>
         <select id="audioCatFilter" class="px-3 py-2 rounded-xl border border-[#D8D2C6] text-xs font-semibold bg-white">
-          <option value="all">Semua Kategori (36 Kata)</option>
+          <option value="all">Semua Kategori (54 Kata)</option>
           <option value="Hewan">Hewan</option>
           <option value="Buah">Buah</option>
           <option value="Tubuh">Bagian Tubuh</option>
           <option value="Rumah">Benda Rumah</option>
           <option value="Emosi">Perasaan</option>
+          <option value="Angka">Angka (1–6)</option>
+          <option value="Warna">Warna</option>
+          <option value="Bentuk">Bentuk</option>
         </select>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -439,7 +455,7 @@
           </div>
           <select id="quizLangSelect" class="px-3 py-1.5 rounded-xl border border-[#D8D2C6] text-xs font-semibold bg-white">
             <option value="id-ID">Bahasa Indonesia (MP3)</option>
-            <option value="en-US">English (TTS)</option>
+            <option value="en-US">English (MP3)</option>
           </select>
         </div>
         <div class="py-3 flex flex-wrap justify-center gap-2">
@@ -463,6 +479,7 @@
           </div>
           <div class="flex items-center gap-2">
             <select id="skriningStageSelect" class="px-3 py-2 rounded-xl border border-[#D8D2C6] text-xs font-bold bg-white"></select>
+            <button id="printPosterBtn" type="button" class="px-3 py-2 rounded-xl bg-[#C46347] text-white text-xs font-bold hover:bg-[#AD5239]">🖨️ Cetak Poster A4</button>
             <button id="copySkriningBtn" type="button" class="px-3 py-2 rounded-xl bg-[#2F5D50] text-white text-xs font-bold hover:bg-[#24493E]">Salin Ringkasan DSA</button>
           </div>
         </div>
@@ -570,7 +587,7 @@
         </button>
         <button data-menu-tab="audio" class="drawer-item w-full text-left p-3 rounded-xl bg-white border border-[#E6E1D8] hover:border-[#2F5D50] flex items-center gap-3 transition">
           <span class="w-9 h-9 rounded-lg bg-[#E7F3FA] text-[#1D6FA5] flex items-center justify-center shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></span>
-          <span><span class="block text-sm font-bold text-[#1F2933]">Dengar &amp; Tiru</span><span class="block text-[11px] text-[#5C6B73]">36 kartu kata bersuara</span></span>
+          <span><span class="block text-sm font-bold text-[#1F2933]">Dengar &amp; Tiru</span><span class="block text-[11px] text-[#5C6B73]">54 kartu kata bersuara</span></span>
         </button>
         <button data-menu-tab="recipes" class="drawer-item w-full text-left p-3 rounded-xl bg-white border border-[#E6E1D8] hover:border-[#2F5D50] flex items-center gap-3 transition">
           <span class="w-9 h-9 rounded-lg bg-[#FAF3E3] text-[#B07D22] flex items-center justify-center shrink-0"><i data-lucide="utensils" class="w-4 h-4"></i></span>
@@ -592,6 +609,10 @@
           <span class="w-9 h-9 rounded-lg bg-[#E8F1EE] text-[#2F5D50] flex items-center justify-center shrink-0"><i data-lucide="user-circle" class="w-4 h-4"></i></span>
           <span><span class="block text-sm font-bold text-[#1F2933]">Profil, Sync &amp; Excel</span><span class="block text-[11px] text-[#5C6B73]">Kode keluarga &amp; unduh .xlsx</span></span>
         </button>
+        <a href="./promo.html" class="drawer-item w-full text-left p-3 rounded-xl bg-[#E8F1EE] border border-[#C7DDD6] hover:border-[#2F5D50] flex items-center gap-3 transition">
+          <span class="w-9 h-9 rounded-lg bg-[#2F5D50] text-white flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+          <span><span class="block text-sm font-bold text-[#1F2933]">Halaman Ringkasan &amp; Promo</span><span class="block text-[11px] text-[#5C6B73]">Perbandingan nilai &amp; bonus lengkap</span></span>
+        </a>
       </div>
     </div>
   </div>
@@ -1275,7 +1296,7 @@
 
     // State
     const STORE = 'teman_1000_hari_pro_v1';
-    let app = { name: '', dob: '', done: [], notes: {}, tantrums: [], milestones: {}, parentChecks: [], quizStars: 0 };
+    let app = { name: '', dob: '', done: [], notes: {}, tantrums: [], milestones: {}, parentChecks: [], quizStars: 0, photos: {} };
     let ui = { tab: 'today', currentDay: 1, selectedStage: 1, showAll: false, search: '', domain: 'all', status: 'all', chart: null };
 
     function load() {
@@ -1290,7 +1311,8 @@
             tantrums: Array.isArray(p.tantrums) ? p.tantrums : [],
             milestones: p.milestones && typeof p.milestones === 'object' ? p.milestones : {},
             parentChecks: Array.isArray(p.parentChecks) ? p.parentChecks : [],
-            quizStars: Number(p.quizStars) || 0
+            quizStars: Number(p.quizStars) || 0,
+            photos: p.photos && typeof p.photos === 'object' ? p.photos : {}
           };
         }
       } catch (e) {}
@@ -1499,7 +1521,16 @@
       { cat: 'Rumah', emoji: '⚽', id: 'Bola', en: 'Ball' }, { cat: 'Rumah', emoji: '🚗', id: 'Mobil', en: 'Car' },
       { cat: 'Emosi', emoji: '😊', id: 'Senang', en: 'Happy' }, { cat: 'Emosi', emoji: '😢', id: 'Sedih', en: 'Sad' },
       { cat: 'Emosi', emoji: '😠', id: 'Marah', en: 'Angry' }, { cat: 'Emosi', emoji: '😲', id: 'Kaget', en: 'Surprised' },
-      { cat: 'Emosi', emoji: '😨', id: 'Takut', en: 'Scared' }, { cat: 'Emosi', emoji: '😴', id: 'Mengantuk', en: 'Sleepy' }
+      { cat: 'Emosi', emoji: '😨', id: 'Takut', en: 'Scared' }, { cat: 'Emosi', emoji: '😴', id: 'Mengantuk', en: 'Sleepy' },
+      { cat: 'Angka', emoji: '1️⃣', id: 'Satu', en: 'One' }, { cat: 'Angka', emoji: '2️⃣', id: 'Dua', en: 'Two' },
+      { cat: 'Angka', emoji: '3️⃣', id: 'Tiga', en: 'Three' }, { cat: 'Angka', emoji: '4️⃣', id: 'Empat', en: 'Four' },
+      { cat: 'Angka', emoji: '5️⃣', id: 'Lima', en: 'Five' }, { cat: 'Angka', emoji: '6️⃣', id: 'Enam', en: 'Six' },
+      { cat: 'Warna', emoji: '🔴', id: 'Merah', en: 'Red' }, { cat: 'Warna', emoji: '🔵', id: 'Biru', en: 'Blue' },
+      { cat: 'Warna', emoji: '🟡', id: 'Kuning', en: 'Yellow' }, { cat: 'Warna', emoji: '🟢', id: 'Hijau', en: 'Green' },
+      { cat: 'Warna', emoji: '🟠', id: 'Oranye', en: 'Orange' }, { cat: 'Warna', emoji: '🟣', id: 'Ungu', en: 'Purple' },
+      { cat: 'Bentuk', emoji: '⚪', id: 'Lingkaran', en: 'Circle' }, { cat: 'Bentuk', emoji: '🟦', id: 'Persegi', en: 'Square' },
+      { cat: 'Bentuk', emoji: '🔺', id: 'Segitiga', en: 'Triangle' }, { cat: 'Bentuk', emoji: '⭐', id: 'Bintang', en: 'Star' },
+      { cat: 'Bentuk', emoji: '🥚', id: 'Oval', en: 'Oval' }, { cat: 'Bentuk', emoji: '🌙', id: 'Bulan', en: 'Moon' }
     ];
 
     function playChime() {
@@ -1569,8 +1600,9 @@
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
-      if (lang === 'id-ID') {
-        const src = `./audio/id/${audioSlug(text)}.mp3`;
+      if (lang === 'id-ID' || lang === 'en-US') {
+        const folder = lang === 'en-US' ? 'en' : 'id';
+        const src = `./audio/${folder}/${audioSlug(text)}.mp3`;
         try {
           if (!currentAudio) currentAudio = new Audio();
           currentAudio.src = src;
@@ -1977,6 +2009,21 @@
       `;
       document.getElementById('todayToggleBtn').addEventListener('click', () => toggleDay(it.day));
       updateV6TodayBar();
+      const pvWrap = document.getElementById('v7PhotoPreviewWrap');
+      const pvImg = document.getElementById('v7PhotoPreview');
+      const rmBtn = document.getElementById('v7RemovePhotoBtn');
+      const dataUrl = app.photos && app.photos[String(it.day)];
+      if (pvWrap && pvImg && rmBtn) {
+        if (dataUrl) {
+          pvImg.src = dataUrl;
+          pvWrap.classList.remove('hidden');
+          rmBtn.classList.remove('hidden');
+        } else {
+          pvImg.src = '';
+          pvWrap.classList.add('hidden');
+          rmBtn.classList.add('hidden');
+        }
+      }
     }
 
     function renderStagePills() {
@@ -2269,7 +2316,7 @@
         r.onload = ev => {
           try {
             const p = JSON.parse(ev.target.result);
-            app = { name: p.name || '', dob: p.dob || '', done: p.done || [], notes: p.notes || {}, tantrums: p.tantrums || [], milestones: p.milestones || {}, parentChecks: p.parentChecks || [], quizStars: Number(p.quizStars) || 0 };
+            app = { name: p.name || '', dob: p.dob || '', done: p.done || [], notes: p.notes || {}, tantrums: p.tantrums || [], milestones: p.milestones || {}, parentChecks: p.parentChecks || [], quizStars: Number(p.quizStars) || 0, photos: p.photos && typeof p.photos === 'object' ? p.photos : {} };
             save(); ui.currentDay = getBabyDay(); renderProfile(); toast('Backup dipulihkan!');
           } catch (err) { toast('File backup tidak valid.'); }
         };
@@ -2336,6 +2383,78 @@
         ui.currentDay = estDay;
         renderToday();
         toast(`Usia diatur! Lompat ke Hari ke-${estDay}.`);
+      });
+
+      const printPosterBtn = document.getElementById('printPosterBtn');
+      if (printPosterBtn) printPosterBtn.addEventListener('click', () => {
+        const sid = Number((document.getElementById('skriningStageSelect') || {}).value || 1);
+        const st = STAGES.find(s => s.id === sid) || STAGES[0];
+        const items = MILESTONES_DATA[sid] || [];
+        const rows = items.map((t, i) => {
+          const v = (app.milestones || {})[`${sid}-${i}`] || '';
+          const badge = v === 'ok' ? '☑ Tercapai' : v === 'prac' ? '◐ Latihan' : v === 'check' ? '⚠ Cek DSA' : '☐ Belum';
+          return `<tr><td style="padding:10px;border:1px solid #d8d2c6;font-weight:700;width:110px;">${badge}</td><td style="padding:10px;border:1px solid #d8d2c6;">${i + 1}. ${t}</td></tr>`;
+        }).join('');
+        const w = window.open('', '_blank');
+        if (!w) { toast('Izinkan pop-up browser untuk mencetak Poster A4.'); return; }
+        w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Poster Milestone Tahap ${st.id}</title>
+          <style>body{font-family:system-ui,-apple-system,sans-serif;color:#1f2933;padding:28px;max-width:760px;margin:0 auto;}
+          .hdr{background:#2f5d50;color:#fff;padding:18px 22px;border-radius:14px;margin-bottom:16px;}
+          h1{margin:0;font-size:22px;} .sub{margin:4px 0 0;font-size:13px;opacity:.9;}
+          table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+          .box{margin-top:16px;padding:14px 16px;border:1.5px dashed #c46347;border-radius:12px;background:#faf8f5;font-size:12px;}
+          .note-line{border-bottom:1px solid #c9c3b8;height:26px;}
+          @media print{button{display:none!important;} body{padding:12px;}}</style></head><body>
+          <div class="hdr"><h1>Poster Milestone · Tahap ${st.id}: ${st.name}</h1><p class="sub">${st.range} · ${app.name ? 'Untuk ' + app.name + ' · ' : ''}Teman 1.000 Hari PRO</p></div>
+          <p style="font-size:13px;margin:0 0 8px;"><strong>Ritme Harian:</strong> Cukup 15 menit bermain fokus tanpa layar setiap hari. Centang capaian berikut sebelum kunjungan Posyandu / DSA:</p>
+          <table>${rows}</table>
+          <div class="box"><strong>Catatan Momen &amp; Pertanyaan untuk Posyandu / DSA:</strong>
+            <div class="note-line"></div><div class="note-line"></div><div class="note-line"></div>
+          </div>
+          <p style="font-size:10px;color:#6c7a89;margin-top:14px;">Dicetak dari teman-1000-hari.vercel.app · Alat bantu pantau stimulasi di rumah, bukan diagnosis medis.</p>
+          <button onclick="window.print()" style="margin-top:12px;padding:10px 18px;background:#2f5d50;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;">Cetak / Simpan PDF A4</button>
+          </body></html>`);
+        w.document.close();
+      });
+
+      const photoInp = document.getElementById('v7PhotoInput');
+      if (photoInp) photoInp.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 480;
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            try {
+              const url = c.toDataURL('image/jpeg', 0.62);
+              if (!app.photos) app.photos = {};
+              app.photos[String(ui.currentDay)] = url;
+              save();
+              renderToday();
+              toast('Foto momen hari ini tersimpan! 📸');
+            } catch (err) {
+              toast('Memori browser penuh — hapus beberapa foto lama terlebih dahulu.');
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+      const rmPhotoBtn = document.getElementById('v7RemovePhotoBtn');
+      if (rmPhotoBtn) rmPhotoBtn.addEventListener('click', () => {
+        if (app.photos && app.photos[String(ui.currentDay)]) {
+          delete app.photos[String(ui.currentDay)];
+          save();
+          renderToday();
+          toast('Foto momen hari ini dihapus.');
+        }
       });
 
       const scrSel = document.getElementById('skriningStageSelect');
