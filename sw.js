@@ -1,4 +1,4 @@
-const CACHE = 'teman-1000-hari-v2';
+const CACHE = 'teman-1000-hari-v3';
 const ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon.svg', './Printable_Pack_Stimulasi_1000_Hari.pdf'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));

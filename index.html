@@ -6,6 +6,7 @@
   <title>Teman 1.000 Hari PRO — Kurikulum Lengkap Hari 1–1.000, Alat Peraga & Printables</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -150,7 +151,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button id="showAll1000Btn" class="px-3 py-1.5 rounded-xl bg-[#2F5D50] text-white text-xs font-bold hover:bg-[#24493E]">Tampilkan Semua 1.000 Hari</button>
-            <button id="exportCsvTopBtn" class="px-3 py-1.5 rounded-xl border border-[#2F5D50] text-[#2F5D50] text-xs font-bold hover:bg-[#E8F1EE]">Ekspor CSV</button>
+            <button id="exportCsvTopBtn" class="px-3 py-1.5 rounded-xl border border-[#2F5D50] text-[#2F5D50] text-xs font-bold hover:bg-[#E8F1EE]">Unduh Excel (.xlsx)</button>
           </div>
         </div>
 
@@ -335,7 +336,7 @@
           </div>
           <button id="saveProfBtn" class="w-full py-2.5 rounded-xl bg-[#2F5D50] text-white text-sm font-bold hover:bg-[#24493E]">Simpan Profil</button>
           <div class="pt-3 border-t border-[#EFEBE3] space-y-2">
-            <button id="exportCsvBtn" class="w-full py-2 rounded-xl border border-[#2F5D50] text-[#2F5D50] text-xs font-bold hover:bg-[#E8F1EE]">Unduh CSV Lengkap (1.000 Hari)</button>
+            <button id="exportCsvBtn" class="w-full py-2 rounded-xl border border-[#2F5D50] text-[#2F5D50] text-xs font-bold hover:bg-[#E8F1EE]">Unduh Excel Lengkap (.xlsx)</button>
             <button id="backupJsonBtn" class="w-full py-2 rounded-xl border border-[#1D6FA5] text-[#1D6FA5] text-xs font-bold hover:bg-[#E7F3FA]">Simpan Backup (JSON)</button>
             <label class="block w-full py-2 rounded-xl border border-[#D8D2C6] text-center text-xs font-bold hover:bg-[#F3EFE8] cursor-pointer">
               Pulihkan Backup (JSON)
@@ -1415,18 +1416,73 @@
 
     function exportCSV() {
       const s = new Set(app.done);
-      const head = ['Hari', 'Minggu', 'Bulan', 'Tahap', 'Domain', 'Judul', 'Langkah 1', 'Langkah 2', 'Langkah 3', 'Alat DIY', 'Alternatif Kit', 'Printable', 'Manfaat', 'Status', 'Catatan'];
+      const safeName = (app.name || 'bayi').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'bayi';
+      const rows1000 = DAILY_LIST.map(it => ({
+        'Hari': it.day,
+        'Minggu': it.week,
+        'Bulan': it.month,
+        'Tahap': it.stageName,
+        'Domain': it.domainName,
+        'Judul Aktivitas': it.title,
+        'Langkah 1 (Persiapan)': it.step1,
+        'Langkah 2 (Cara Stimulasi)': it.step2,
+        'Langkah 3 (Tips)': it.step3,
+        'Alat DIY Rumah': it.tools,
+        'Alternatif Kit Fisik': it.kitRef,
+        'Perlu Print': it.printable || 'Tidak perlu print',
+        'Durasi': it.duration,
+        'Manfaat Perkembangan': it.goal,
+        'Status': s.has(it.day) ? 'Selesai' : 'Belum',
+        'Catatan Orang Tua': app.notes[String(it.day)] || ''
+      }));
+
+      if (typeof XLSX !== 'undefined') {
+        const wb = XLSX.utils.book_new();
+        const ws1 = XLSX.utils.json_to_sheet(rows1000);
+        ws1['!cols'] = [
+          {wch:6},{wch:8},{wch:7},{wch:14},{wch:18},{wch:34},{wch:34},
+          {wch:46},{wch:36},{wch:24},{wch:24},{wch:24},{wch:10},{wch:30},{wch:10},{wch:28}
+        ];
+        ws1['!autofilter'] = { ref: 'A1:P1001' };
+        XLSX.utils.book_append_sheet(wb, ws1, '1000 Hari Lengkap');
+
+        const rowsKits = STAGES.map(st => ({
+          'Tahap': st.id + '. ' + st.name,
+          'Rentang Hari': st.range,
+          'Usia': st.age,
+          'Alat Peraga Utama (Kit Ideal)': st.kit.join('; '),
+          'Alternatif DIY Rp0': st.diy,
+          'Referensi Print PDF': st.printRef,
+          'Catatan Keamanan': st.safety
+        }));
+        const ws2 = XLSX.utils.json_to_sheet(rowsKits);
+        ws2['!cols'] = [{wch:16},{wch:12},{wch:10},{wch:46},{wch:42},{wch:28},{wch:36}];
+        XLSX.utils.book_append_sheet(wb, ws2, 'Box Alat Peraga');
+
+        const rowsTantrum = (app.tantrums || []).map(t => ({
+          'Hari': t.day, 'Jam': t.time, 'Pemicu': t.trigger, 'Situasi': t.situation, 'Solusi yang Berhasil': t.response || ''
+        }));
+        if (rowsTantrum.length === 0) {
+          rowsTantrum.push({ 'Hari': '-', 'Jam': '-', 'Pemicu': '-', 'Situasi': 'Belum ada log tantrum', 'Solusi yang Berhasil': '' });
+        }
+        const ws3 = XLSX.utils.json_to_sheet(rowsTantrum);
+        ws3['!cols'] = [{wch:10},{wch:8},{wch:28},{wch:40},{wch:36}];
+        XLSX.utils.book_append_sheet(wb, ws3, 'Tantrum 7 Hari');
+
+        XLSX.writeFile(wb, `teman_1000_hari_${safeName}.xlsx`);
+        toast('File Excel (.xlsx) 3 sheet berhasil diunduh!');
+        return;
+      }
+
+      // Fallback offline CSV bila library XLSX gagal dimuat
+      const head = Object.keys(rows1000[0]);
       const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
-      const rows = DAILY_LIST.map(it => [
-        it.day, it.week, it.month, it.stageName, it.domainName, it.title,
-        it.step1, it.step2, it.step3, it.tools, it.kitRef, it.printable || 'Tidak perlu print',
-        it.goal, s.has(it.day) ? 'Selesai' : 'Belum', app.notes[String(it.day)] || ''
-      ].map(esc).join(','));
-      const blob = new Blob(['\uFEFF' + [head.map(esc).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const csvRows = rows1000.map(r => head.map(k => esc(r[k])).join(','));
+      const blob = new Blob(['\uFEFF' + [head.map(esc).join(','), ...csvRows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'stimulasi_1000_hari_lengkap_pro.csv';
+      const a = document.createElement('a'); a.href = url; a.download = `teman_1000_hari_${safeName}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      toast('CSV lengkap 1.000 hari berhasil diunduh!');
+      toast('Sedang offline — diunduh sebagai CSV cadangan.');
     }
 
     function init() {
