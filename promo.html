@@ -3,154 +3,963 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teman 1.000 Hari — Panduan &amp; Web App Stimulasi Bayi Lengkap (Hari 1–1.000)</title>
-  <meta name="description" content="1.000 hari aktivitas stimulasi terarah, 54 kartu audio MP3 ID & EN, skrining milestone Kemenkes/IDAI, poster A4, 20 resep MPASI, dan sync keluarga." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Teman 1.000 Hari — Panduan & Web App Stimulasi Bayi Lengkap</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { background: #FAF8F5; color: #1F2933; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    .card { background: #fff; border: 1px solid #E6E1D8; border-radius: 1.25rem; box-shadow: 0 2px 10px rgba(31,41,51,0.04); }
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #1F2933;
+      --muted: #5C6B73;
+      --border: #E6E1D8;
+      --accent: #2F5D50;
+      --accent-hover: #244A3F;
+      --accent-soft: #E8F1EE;
+
+      /* Prinsip 3: Skala huruf terkunci 3 ukuran */
+      --text-display: clamp(2.4rem, 5.4vw, 4.6rem);
+      --text-body: 1rem;     /* 16px */
+      --text-label: 0.875rem; /* 14px */
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Typography helpers (strict 3-tier rhythm) */
+    .t-display {
+      font-size: var(--text-display);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+
+    .t-section {
+      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .t-body {
+      font-size: var(--text-body);
+      line-height: 1.62;
+    }
+
+    .t-label {
+      font-size: var(--text-label);
+      line-height: 1.4;
+    }
+
+    /* 12-column editorial grid */
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    /* Prinsip 6: Staggered word reveal */
+    .reveal-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: wordRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes wordRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Prinsip 5: Hero 3D kartu kaca (CSS Perspective Fan) */
+    .fan-stage {
+      perspective: 1400px;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    .fan-stage:active { cursor: grabbing; }
+    .fan-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid #D8D2C6;
+      background: #FFFFFF;
+      color: #1F2933;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .fan-nav-btn:hover {
+      border-color: #2F5D50;
+      color: #2F5D50;
+      background: #E8F1EE;
+      transform: translateY(-1px);
+    }
+    .fan-nav-btn:active { transform: scale(0.94); }
+    .fan-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #D8D2C6;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+    .fan-dot.is-active {
+      width: 24px;
+      background: #2F5D50;
+    }
+
+    .fan-card {
+      position: absolute;
+      width: 210px;
+      height: 300px;
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 24px 48px -20px rgba(31, 41, 51, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(232, 241, 238, 0.64) 100%);
+    }
+
+    .fan-card[data-pos="0"] {
+      transform: translate3d(-150px, 24px, -90px) rotateY(-22deg) rotateZ(-13deg);
+      z-index: 1;
+    }
+    .fan-card[data-pos="1"] {
+      transform: translate3d(-78px, 10px, -45px) rotateY(-14deg) rotateZ(-7deg);
+      z-index: 2;
+    }
+    .fan-card[data-pos="2"] {
+      transform: translate3d(0px, -6px, 24px) rotateY(-4deg) rotateZ(-1deg);
+      z-index: 5;
+      border-color: rgba(47, 93, 80, 0.32);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 241, 238, 0.82) 100%);
+    }
+    .fan-card[data-pos="3"] {
+      transform: translate3d(82px, 12px, -30px) rotateY(10deg) rotateZ(6deg);
+      z-index: 3;
+    }
+    .fan-card[data-pos="4"] {
+      transform: translate3d(154px, 30px, -85px) rotateY(20deg) rotateZ(12deg);
+      z-index: 1;
+    }
+
+    .fan-card.is-active {
+      transform: translate3d(0px, -18px, 90px) rotateY(0deg) rotateZ(0deg) scale(1.06) !important;
+      z-index: 10 !important;
+      border-color: rgba(47, 93, 80, 0.55);
+      box-shadow: 0 34px 64px -18px rgba(47, 93, 80, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    @media (max-width: 640px) {
+      .fan-stage { height: 340px; }
+      .fan-card { width: 168px; height: 245px; padding: 16px; }
+      .fan-card[data-pos="0"] { transform: translate3d(-102px, 22px, -90px) rotateY(-20deg) rotateZ(-12deg); }
+      .fan-card[data-pos="1"] { transform: translate3d(-52px, 8px, -45px) rotateY(-12deg) rotateZ(-6deg); }
+      .fan-card[data-pos="3"] { transform: translate3d(54px, 10px, -30px) rotateY(10deg) rotateZ(6deg); }
+      .fan-card[data-pos="4"] { transform: translate3d(104px, 26px, -85px) rotateY(18deg) rotateZ(11deg); }
+    }
+
+    /* Prinsip 7: Scroll-linked storytelling section */
+    .journey-wrapper {
+      position: relative;
+      height: 220vh;
+    }
+
+    .journey-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: #162320;
+      color: #F4F1EA;
+      transition: background-color 0.25s linear;
+    }
+
+    .journey-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Prinsip 8: Micro-interaction CTA button */
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: var(--text-label);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 24px -10px rgba(47, 93, 80, 0.45);
+    }
+
+    .cta-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -10px rgba(47, 93, 80, 0.52);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cta-btn .check-icon {
+      width: 18px;
+      height: 18px;
+      transform: scale(0.5);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      position: absolute;
+      left: 22px;
+    }
+
+    .cta-btn.is-confirmed {
+      padding-left: 48px;
+      background-color: #21453B;
+    }
+
+    .cta-btn.is-confirmed .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cta-btn.is-confirmed .arrow-icon {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+
+    /* Glass nav */
+    .glass-nav {
+      background: rgba(250, 248, 245, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(230, 225, 216, 0.9);
+    }
+
+    /* Subtle hover surface */
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(47, 93, 80, 0.35);
+      box-shadow: 0 20px 40px -24px rgba(31, 41, 51, 0.16);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-word, .reveal-up {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .fan-card, .cta-btn, .module-card {
+        transition: none !important;
+      }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
-<body class="antialiased">
-  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E6E1D8]">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <span class="w-8 h-8 rounded-xl bg-[#2F5D50] text-white font-extrabold flex items-center justify-center text-sm">🌱</span>
-        <span class="font-extrabold text-sm sm:text-base">Teman 1.000 Hari</span>
-      </div>
-      <a href="./index.html" class="px-4 py-2 rounded-xl bg-[#2F5D50] hover:bg-[#24493E] text-white text-xs sm:text-sm font-bold transition">Buka Aplikasi →</a>
+<body>
+  <!-- Header sederhana satu baris -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 text-[#1F2933] no-underline font-bold t-label tracking-tight">
+        <span class="w-3 h-3 rounded-full bg-[#2F5D50]"></span>
+        <span>Teman 1.000 Hari</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-7 t-label text-[#5C6B73]">
+        <a href="#perjalanan" class="hover:text-[#1F2933] transition-colors">Perjalanan</a>
+        <a href="#modul" class="hover:text-[#1F2933] transition-colors">Isi Aplikasi</a>
+        <a href="#nilai" class="hover:text-[#1F2933] transition-colors">Perbandingan</a>
+      </nav>
+      <button type="button" data-action="open-app-modal" class="t-label font-semibold px-4 py-2 rounded-full border border-[#D8D2C6] bg-white hover:border-[#2F5D50] hover:text-[#2F5D50] transition-colors">
+        Buka App
+      </button>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-12">
-    <!-- Hero -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F1EE] text-[#2F5D50] text-xs font-bold">
-          ✨ 1.000 HPK Lengkap · 15 Menit/Hari · Tanpa Iklan
-        </span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">
-          Stimulasi Terarah 1.000 Hari Pertama — Tanpa Bingung &amp; Tanpa Beli Mainan Jutaan
-        </h1>
-        <p class="text-sm sm:text-base text-[#5C6B73] leading-relaxed">
-          Bukan sekadar ebook PDF statis. <strong>Teman 1.000 Hari</strong> adalah aplikasi web (PWA) yang langsung jalan di HP, lengkap dengan misi harian dari Hari ke-1 hingga Hari ke-1.000, alternatif alat peraga <strong>DIY Rp0</strong>, <strong>54 kartu audio MP3 asli Indonesia &amp; Inggris</strong>, serta skrining ceklist milestone per tahap.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="./index.html" class="px-6 py-3 rounded-xl bg-[#2F5D50] hover:bg-[#24493E] text-white text-sm font-extrabold shadow-sm transition">
-            Mulai Hari ke-1 Sekarang →
-          </a>
-          <a href="#perbandingan" class="px-5 py-3 rounded-xl bg-white border border-[#D8D2C6] hover:bg-[#F3EFE8] text-[#1F2933] text-sm font-bold transition">
-            Lihat Perbandingan Nilai
-          </a>
+  <main id="top">
+    <!-- SECTION 1: HERO (Prinsip 1, 2, 3, 4, 5, 6, 8) -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-16 lg:pt-36 lg:pb-24">
+      <div class="grid-12 items-center">
+        <!-- Kiri: 1 judul gede, 1 subjudul pendek, 1 CTA utama -->
+        <div class="col-span-12 lg:col-span-6 space-y-6">
+          <p class="t-label font-medium text-[#2F5D50] tracking-tight">
+            1.000 Hari Pertama · 15 menit sehari
+          </p>
+          <h1 id="heroTitle" class="t-display text-[#1F2933]">
+            Stimulasi terarah, tanpa bingung.
+          </h1>
+          <p class="t-body text-[#5C6B73] max-w-md">
+            Satu web app harian dari Hari ke-1 sampai Hari ke-1.000, lengkap dengan alat peraga DIY Rp0, 54 kartu audio ID &amp; EN, serta ceklist milestone.
+          </p>
+          <div class="pt-2 flex items-center gap-4">
+            <button type="button" id="heroCta" class="cta-btn">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span id="heroCtaLabel">Mulai Hari ke-1</span>
+              <svg class="arrow-icon w-4 h-4 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+          <p id="ctaFeedback" class="t-label text-[#2F5D50] min-h-[20px] opacity-0 transition-opacity duration-300"></p>
         </div>
-        <div class="flex flex-wrap gap-4 text-xs text-[#5C6B73] font-semibold pt-2">
-          <span>✓ Jalan Offline di Android &amp; iPhone</span>
-          <span>✓ Sync Ayah &amp; Bunda (Kode Keluarga)</span>
-          <span>✓ 2 PDF A4 + Excel Siap Pakai</span>
+
+        <!-- Kanan: Hero 3D kartu kaca kipas -->
+        <div class="col-span-12 lg:col-span-6">
+          <div class="fan-stage" id="fanStage" aria-label="Tumpukan kartu 3D tahap stimulasi">
+            <div class="fan-card" data-pos="0" data-index="0" role="button" tabindex="0">
+              <div class="flex items-center justify-between t-label text-[#5C6B73]">
+                <span>Tahap 1</span>
+                <span class="font-semibold text-[#2F5D50]">0–2 Bln</span>
+              </div>
+              <div class="space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#2F5D50]/10 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#2F5D50]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+                </div>
+                <p class="font-bold text-[#1F2933] t-body">Sensory</p>
+                <p class="t-label text-[#5C6B73]">Kontras tinggi, suara lembut, &amp; kontak mata.</p>
+              </div>
+              <div class="t-label text-[#5C6B73] pt-3 border-t border-[#1F2933]/10">Hari 1–60</div>
+            </div>
+
+            <div class="fan-card" data-pos="1" data-index="1" role="button" tabindex="0">
+              <div class="flex items-center justify-between t-label text-[#5C6B73]">
+                <span>Tahap 3</span>
+                <span class="font-semibold text-[#2F5D50]">6–9 Bln</span>
+              </div>
+              <div class="space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#2F5D50]/10 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#2F5D50]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/></svg>
+                </div>
+                <p class="font-bold text-[#1F2933] t-body">MPASI Awal</p>
+                <p class="t-label text-[#5C6B73]">20 resep protein hewani &amp; tekstur bertahap.</p>
+              </div>
+              <div class="t-label text-[#5C6B73] pt-3 border-t border-[#1F2933]/10">Hari 180–270</div>
+            </div>
+
+            <div class="fan-card is-active" data-pos="2" data-index="2" role="button" tabindex="0">
+              <div class="flex items-center justify-between t-label text-[#5C6B73]">
+                <span>Audio</span>
+                <span class="font-semibold text-[#2F5D50]">ID &amp; EN</span>
+              </div>
+              <div class="space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#2F5D50] flex items-center justify-center">
+                  <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </div>
+                <p class="font-bold text-[#1F2933] t-body">54 Kartu Suara</p>
+                <p class="t-label text-[#5C6B73]">108 file MP3 asli + kuis tebak suara harian.</p>
+              </div>
+              <div class="t-label text-[#2F5D50] font-semibold pt-3 border-t border-[#2F5D50]/15">Siap offline</div>
+            </div>
+
+            <div class="fan-card" data-pos="3" data-index="3" role="button" tabindex="0">
+              <div class="flex items-center justify-between t-label text-[#5C6B73]">
+                <span>Skrining</span>
+                <span class="font-semibold text-[#2F5D50]">55 Ceklist</span>
+              </div>
+              <div class="space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#2F5D50]/10 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#2F5D50]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <p class="font-bold text-[#1F2933] t-body">Poster A4</p>
+                <p class="t-label text-[#5C6B73]">Ceklist Kemenkes/IDAI &amp; ringkasan DSA.</p>
+              </div>
+              <div class="t-label text-[#5C6B73] pt-3 border-t border-[#1F2933]/10">Cetak 1 klik</div>
+            </div>
+
+            <div class="fan-card" data-pos="4" data-index="4" role="button" tabindex="0">
+              <div class="flex items-center justify-between t-label text-[#5C6B73]">
+                <span>Tahap 11</span>
+                <span class="font-semibold text-[#2F5D50]">33 Bln</span>
+              </div>
+              <div class="space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#2F5D50]/10 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#2F5D50]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <p class="font-bold text-[#1F2933] t-body">Graduation</p>
+                <p class="t-label text-[#5C6B73]">Jurnal foto momen &amp; sync Ayah-Bunda.</p>
+              </div>
+              <div class="t-label text-[#5C6B73] pt-3 border-t border-[#1F2933]/10">Hari 1.000</div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-center gap-4">
+            <button type="button" id="fanPrev" class="fan-nav-btn" aria-label="Geser kartu ke kiri">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div id="fanDots" class="flex items-center gap-2" aria-label="Pilih kartu tahap">
+              <button type="button" class="fan-dot" data-dot="0" aria-label="Kartu 1"></button>
+              <button type="button" class="fan-dot" data-dot="1" aria-label="Kartu 2"></button>
+              <button type="button" class="fan-dot is-active" data-dot="2" aria-label="Kartu 3"></button>
+              <button type="button" class="fan-dot" data-dot="3" aria-label="Kartu 4"></button>
+              <button type="button" class="fan-dot" data-dot="4" aria-label="Kartu 5"></button>
+            </div>
+            <button type="button" id="fanNext" class="fan-nav-btn" aria-label="Geser kartu ke kanan">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+          <p id="fanCaption" class="text-center t-label text-[#5C6B73] mt-3">
+            Geser atau klik kartu — <span class="text-[#1F2933] font-medium">54 Kartu Suara ID &amp; EN</span> sedang dipilih.
+          </p>
         </div>
       </div>
-      <div class="lg:col-span-5">
-        <div class="card overflow-hidden">
-          <img src="./hero.jpg" alt="Orang tua bermain bersama bayi" class="w-full h-64 sm:h-72 object-cover" />
-          <div class="p-4 flex items-center justify-between bg-white">
-            <div>
-              <p class="text-xs font-extrabold text-[#2F5D50]">11 Tahap · 0–33 Bulan</p>
-              <p class="text-[11px] text-[#5C6B73]">Dari Sensory hingga Graduation</p>
+    </section>
+
+    <!-- SECTION 2: GERAKAN SCROLL (Prinsip 7: Hari 1 malam tenang -> Hari 1.000 pagi cerah) -->
+    <section id="perjalanan" class="journey-wrapper">
+      <div class="journey-sticky" id="journeySticky">
+        <div class="journey-glow" id="journeyGlow"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full">
+          <div class="grid-12 items-center">
+            <div class="col-span-12 lg:col-span-7 space-y-5">
+              <p class="t-label font-medium tracking-tight opacity-80" id="journeyPhaseLabel">
+                Hari ke-1 — Malam pertama di rumah
+              </p>
+              <h2 class="t-section" id="journeyHeadline">
+                Mulai pelan, tumbuh bersama setiap hari.
+              </h2>
+              <p class="t-body opacity-80 max-w-lg" id="journeyDesc">
+                Tiga langkah sederhana setiap hari tanpa membeli mainan jutaan. Cukup 15 menit yang konsisten untuk membangun ikatan dan stimulasi sesuai usia.
+              </p>
+              <div class="pt-4 max-w-md space-y-2">
+                <div class="flex justify-between t-label opacity-75">
+                  <span>Hari 1</span>
+                  <span id="journeyDayCounter" class="font-semibold">Hari 1 / 1.000</span>
+                  <span>Hari 1.000</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-current/20 overflow-hidden">
+                  <div id="journeyProgressBar" class="h-full bg-[#2F5D50] rounded-full" style="width: 4%; background-color: currentColor;"></div>
+                </div>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-[#FBECE7] text-[#C46347] text-[11px] font-bold">v7 LIVE</span>
+            <div class="col-span-12 lg:col-span-5">
+              <div class="rounded-3xl border border-current/15 p-6 sm:p-7 backdrop-blur-md bg-white/10 space-y-5">
+                <div class="flex items-center justify-between t-label">
+                  <span class="opacity-75">Coba Misi Hari Ini</span>
+                  <span id="demoPoints" class="font-semibold">0 bintang</span>
+                </div>
+                <div class="space-y-3" id="demoChecklist">
+                  <button type="button" data-check="0" class="demo-task w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border border-current/15 bg-white/5 hover:bg-white/15 transition-all">
+                    <span class="w-5 h-5 rounded-full border border-current/40 flex items-center justify-center shrink-0"></span>
+                    <span class="t-label">Tummy time 5 menit sambil bercerita</span>
+                  </button>
+                  <button type="button" data-check="1" class="demo-task w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border border-current/15 bg-white/5 hover:bg-white/15 transition-all">
+                    <span class="w-5 h-5 rounded-full border border-current/40 flex items-center justify-center shrink-0"></span>
+                    <span class="t-label">Putar 1 kartu audio ID &amp; EN</span>
+                  </button>
+                  <button type="button" data-check="2" class="demo-task w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border border-current/15 bg-white/5 hover:bg-white/15 transition-all">
+                    <span class="w-5 h-5 rounded-full border border-current/40 flex items-center justify-center shrink-0"></span>
+                    <span class="t-label">Simpan 1 foto momen harian</span>
+                  </button>
+                </div>
+                <p id="demoHint" class="t-label opacity-75">Klik tugas di atas untuk merasakan efek micro-interaction (+10 bintang).</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7 Modul Utama -->
-    <section class="space-y-4">
-      <div class="text-center max-w-2xl mx-auto">
-        <h2 class="text-2xl font-extrabold">Semua yang Ayah &amp; Bunda Butuhkan dalam 1 Aplikasi</h2>
-        <p class="text-xs sm:text-sm text-[#5C6B73] mt-1">Berhenti mengunduh PDF acak yang akhirnya tidak pernah dibuka.</p>
+    <!-- SECTION 3: 6 MODUL (Grid 12 kolom rapi, 1 aksen) -->
+    <section id="modul" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-28 space-y-12">
+      <div class="grid-12 items-end">
+        <div class="col-span-12 lg:col-span-7 space-y-3 reveal-up">
+          <p class="t-label font-medium text-[#2F5D50]">Isi di dalam aplikasi</p>
+          <h2 class="t-section text-[#1F2933]">Semua kebutuhan 1.000 hari dalam satu tempat.</h2>
+        </div>
+        <div class="col-span-12 lg:col-span-5 reveal-up">
+          <p class="t-body text-[#5C6B73]">
+            Berhenti menumpuk PDF acak yang jarang dibuka. Setiap fitur dirancang untuk langsung dipakai harian di HP, bahkan saat offline.
+          </p>
+        </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="card p-5 space-y-1.5">
-          <p class="text-2xl">📅</p>
-          <h3 class="font-extrabold text-sm">1.000 Hari Misi Terstruktur</h3>
-          <p class="text-xs text-[#5C6B73]">3 langkah jelas tiap hari + pelacak streak harian &amp; bintang (`+10 ⭐`) agar konsisten 15 menit/hari.</p>
+
+      <div class="grid-12">
+        <article class="module-card col-span-12 sm:col-span-6 lg:col-span-4 space-y-3 reveal-up">
+          <p class="t-label font-semibold text-[#2F5D50]">01 · Misi Harian</p>
+          <h3 class="t-body font-bold text-[#1F2933]">1.000 Hari Terstruktur</h3>
+          <p class="t-label text-[#5C6B73]">3 langkah jelas setiap hari lengkap dengan pelacak streak &amp; bintang (+10) agar konsisten 15 menit.</p>
+        </article>
+        <article class="module-card col-span-12 sm:col-span-6 lg:col-span-4 space-y-3 reveal-up">
+          <p class="t-label font-semibold text-[#2F5D50]">02 · Bahasa</p>
+          <h3 class="t-body font-bold text-[#1F2933]">54 Kartu Audio ID &amp; EN</h3>
+          <p class="t-label text-[#5C6B73]">108 file MP3 asli (Hewan, Buah, Tubuh, Rumah, Emosi, Angka, Warna, Bentuk) plus kuis tebak suara.</p>
+        </article>
+        <article class="module-card col-span-12 sm:col-span-6 lg:col-span-4 space-y-3 reveal-up">
+          <p class="t-label font-semibold text-[#2F5D50]">03 · Skrining</p>
+          <h3 class="t-body font-bold text-[#1F2933]">55 Ceklist &amp; Poster A4</h3>
+          <p class="t-label text-[#5C6B73]">Pantau capaian di 11 tahap (rujukan umum Kemenkes/IDAI), salin ringkasan DSA, &amp; cetak poster 1 klik.</p>
+        </article>
+        <article class="module-card col-span-12 sm:col-span-6 lg:col-span-4 space-y-3 reveal-up">
+          <p class="t-label font-semibold text-[#2F5D50]">04 · Alat Peraga</p>
+          <h3 class="t-body font-bold text-[#1F2933]">11 Box DIY Rp0</h3>
+          <p class="t-label text-[#5C6B73]">Alternatif aman dari barang rumah tangga agar tidak perlu membeli paket mainan mahal per 3 bulan.</p>
+        </article>
+        <article class="module-card col-span-12 sm:col-span-6 lg:col-span-4 space-y-3 reveal-up">
+          <p class="t-label font-semibold text-[#2F5D50]">05 · Nutrisi &amp; Emosi</p>
+          <h3 class="t-body font-bold text-[#1F2933]">20 Resep MPASI &amp; 18 Script</h3>
+          <p class="t-label text-[#5C6B73]">Menu praktis tinggi protein hewani, anti-GTM, serta dialog tenang untuk tantrum dan drama tidur.</p>
+        </article>
+        <article class="module-card col-span-12 sm:col-span-6 lg:col-span-4 space-y-3 reveal-up">
+          <p class="t-label font-semibold text-[#2F5D50]">06 · Dokumentasi</p>
+          <h3 class="t-body font-bold text-[#1F2933]">Jurnal Foto &amp; Sync Keluarga</h3>
+          <p class="t-label text-[#5C6B73]">Foto momen harian terkompresi ringan di perangkat, plus sinkronisasi Ayah &amp; Bunda dengan Kode Keluarga.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PERBANDINGAN NILAI -->
+    <section id="nilai" class="max-w-6xl mx-auto px-5 sm:px-8 pb-20 lg:pb-28">
+      <div class="bg-white border border-[#E6E1D8] rounded-3xl p-6 sm:p-10 space-y-8 reveal-up">
+        <div class="space-y-2 max-w-xl">
+          <p class="t-label font-medium text-[#2F5D50]">Perbandingan nilai</p>
+          <h2 class="t-section text-[#1F2933]">Masuk akal untuk stimulasi jangka panjang.</h2>
         </div>
-        <div class="card p-5 space-y-1.5">
-          <p class="text-2xl">🔊</p>
-          <h3 class="font-extrabold text-sm">54 Kartu Audio MP3 ID &amp; EN + Kuis</h3>
-          <p class="text-xs text-[#5C6B73]">108 file MP3 asli Bahasa Indonesia &amp; Inggris (Hewan, Buah, Tubuh, Rumah, Emosi, Angka, Warna, Bentuk) + kuis Tebak Suara.</p>
-        </div>
-        <div class="card p-5 space-y-1.5">
-          <p class="text-2xl">📋</p>
-          <h3 class="font-extrabold text-sm">Skrining Milestone &amp; Poster A4</h3>
-          <p class="text-xs text-[#5C6B73]">55 ceklist capaian di 11 tahap (rujukan umum Kemenkes/IDAI), salin ringkasan DSA, &amp; cetak Poster A4 tempel kulkas.</p>
-        </div>
-        <div class="card p-5 space-y-1.5">
-          <p class="text-2xl">🧰</p>
-          <h3 class="font-extrabold text-sm">11 Box Alat Peraga DIY Rp0</h3>
-          <p class="text-xs text-[#5C6B73]">Setiap alat mainan mahal selalu punya padanan barang rumah tangga aman yang hemat jutaan rupiah.</p>
-        </div>
-        <div class="card p-5 space-y-1.5">
-          <p class="text-2xl">🍲</p>
-          <h3 class="font-extrabold text-sm">20 Resep MPASI &amp; Anti-GTM</h3>
-          <p class="text-xs text-[#5C6B73]">Menu praktis tinggi protein hewani + 18 Script Dialog menghadapi tantrum, drama tidur, dan rebutan mainan.</p>
-        </div>
-        <div class="card p-5 space-y-1.5">
-          <p class="text-2xl">📷</p>
-          <h3 class="font-extrabold text-sm">Jurnal Foto Momen &amp; Sync</h3>
-          <p class="text-xs text-[#5C6B73]">Catat respons harian + simpan foto momen terkompresi ringan langsung di kartu hari, serta sinkronisasi Kode Keluarga.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#E6E1D8] t-label text-[#5C6B73]">
+                <th class="py-4 pr-4 font-medium">Aspek</th>
+                <th class="py-4 px-4 font-bold text-[#2F5D50] bg-[#E8F1EE] rounded-tl-xl rounded-tr-xl">Teman 1.000 Hari</th>
+                <th class="py-4 px-4 font-medium">Box Mainan / 3 Bln</th>
+                <th class="py-4 pl-4 font-medium">PDF Statis</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EFEBE3] t-label">
+              <tr>
+                <td class="py-4 pr-4 font-medium text-[#1F2933]">Cakupan usia</td>
+                <td class="py-4 px-4 font-semibold bg-[#E8F1EE]/50">0–33 bulan (1.000 hari)</td>
+                <td class="py-4 px-4 text-[#5C6B73]">1 tahap (3 bln) / box</td>
+                <td class="py-4 pl-4 text-[#5C6B73]">Umum</td>
+              </tr>
+              <tr>
+                <td class="py-4 pr-4 font-medium text-[#1F2933]">Estimasi biaya</td>
+                <td class="py-4 px-4 font-semibold bg-[#E8F1EE]/50">Sekali bayar · DIY Rp0</td>
+                <td class="py-4 px-4 text-[#5C6B73]">±Rp749rb / tahap</td>
+                <td class="py-4 pl-4 text-[#5C6B73]">Rp58rb–Rp149rb</td>
+              </tr>
+              <tr>
+                <td class="py-4 pr-4 font-medium text-[#1F2933]">Pelacak &amp; Sync</td>
+                <td class="py-4 px-4 font-semibold text-[#2F5D50] bg-[#E8F1EE]/50">Otomatis + Kode Keluarga</td>
+                <td class="py-4 px-4 text-[#5C6B73]">Terbatas</td>
+                <td class="py-4 pl-4 text-[#5C6B73]">Manual / cetak</td>
+              </tr>
+              <tr>
+                <td class="py-4 pr-4 font-medium text-[#1F2933]">Audio ID &amp; EN</td>
+                <td class="py-4 px-4 font-semibold text-[#2F5D50] bg-[#E8F1EE]/50">108 MP3 asli + kuis</td>
+                <td class="py-4 px-4 text-[#5C6B73]">Tidak ada</td>
+                <td class="py-4 pl-4 text-[#5C6B73]">Tidak ada</td>
+              </tr>
+              <tr>
+                <td class="py-4 pr-4 font-medium text-[#1F2933]">Bonus siap cetak</td>
+                <td class="py-4 px-4 font-semibold text-[#2F5D50] bg-[#E8F1EE]/50 rounded-b-xl">2 PDF (22 hal) + Excel + Poster A4</td>
+                <td class="py-4 px-4 text-[#5C6B73]">Buku panduan</td>
+                <td class="py-4 pl-4 text-[#5C6B73]">File terpisah</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- Perbandingan Apple-to-Apple -->
-    <section id="perbandingan" class="card p-5 sm:p-6 space-y-4">
-      <div class="text-center">
-        <h2 class="text-xl sm:text-2xl font-extrabold">Perbandingan Nilai yang Masuk Akal</h2>
-        <p class="text-xs sm:text-sm text-[#5C6B73]">Bandingkan biaya &amp; fleksibilitas stimulasi harian Si Kecil.</p>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs sm:text-sm border-collapse">
-          <thead>
-            <tr class="border-b-2 border-[#E6E1D8] text-left">
-              <th class="py-3 px-3">Fitur</th>
-              <th class="py-3 px-3 bg-[#E8F1EE] text-[#2F5D50] font-extrabold rounded-tl-xl">★ Teman 1.000 Hari</th>
-              <th class="py-3 px-3">Box Mainan / 3 Bln</th>
-              <th class="py-3 px-3">PDF Statis</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[#EFEBE3]">
-            <tr><td class="py-3 px-3 font-semibold">Cakupan Usia</td><td class="py-3 px-3 bg-[#E8F1EE]/50 font-bold">1.000 Hari Lengkap (0–33 bln)</td><td class="py-3 px-3">1 tahap (3 bln) / box</td><td class="py-3 px-3">Umum</td></tr>
-            <tr><td class="py-3 px-3 font-semibold">Estimasi Biaya</td><td class="py-3 px-3 bg-[#E8F1EE]/50 font-bold">Sekali bayar / Gratis DIY Rp0</td><td class="py-3 px-3">±Rp749rb / tahap</td><td class="py-3 px-3">Rp58rb–Rp149rb</td></tr>
-            <tr><td class="py-3 px-3 font-semibold">Pelacak Progres &amp; Streak</td><td class="py-3 px-3 bg-[#E8F1EE]/50 font-bold text-[#2F5D50]">✓ Otomatis + Sync Keluarga</td><td class="py-3 px-3">Terbatas</td><td class="py-3 px-3">✗ Cetak manual</td></tr>
-            <tr><td class="py-3 px-3 font-semibold">Audio MP3 ID &amp; EN + Kuis</td><td class="py-3 px-3 bg-[#E8F1EE]/50 font-bold text-[#2F5D50]">✓ 108 MP3 Asli</td><td class="py-3 px-3">✗</td><td class="py-3 px-3">✗</td></tr>
-            <tr><td class="py-3 px-3 font-semibold">Poster Milestone A4</td><td class="py-3 px-3 bg-[#E8F1EE]/50 font-bold text-[#2F5D50]">✓ Cetak 1 Klik</td><td class="py-3 px-3">Buku panduan</td><td class="py-3 px-3">✓ File terpisah</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Bonus Stack -->
-    <section class="card p-5 sm:p-6 bg-[#1F2933] text-white space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#E8C57B]">Sudah Termasuk di Dalam App</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Bonus Siap Cetak &amp; Panduan Anti-Bingung</h2>
+    <!-- SECTION 5: BONUS & CTA PENUTUP -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
+      <div class="bg-[#1F2933] text-[#FAF8F5] rounded-3xl p-8 sm:p-12 grid-12 items-center reveal-up">
+        <div class="col-span-12 lg:col-span-7 space-y-4">
+          <p class="t-label text-[#E8F1EE]/75">Sudah termasuk di dalam aplikasi</p>
+          <h2 class="t-section">Bonus siap cetak &amp; pendamping harian yang tenang.</h2>
+          <p class="t-body text-[#FAF8F5]/75 max-w-lg">
+            PDF Pack 1 (10 hal A4), PDF Workbook (12 hal A4), Workbook Excel (.xlsx), serta Glosarium 12 istilah &amp; checklist orang tua.
+          </p>
         </div>
-        <a href="./index.html" class="px-5 py-2.5 rounded-xl bg-[#C46347] hover:bg-[#AD5239] text-white text-sm font-bold transition">Buka Semua Bonus →</a>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="p-3.5 rounded-xl bg-white/10"><strong>PDF Pack 1 (10 Hal A4)</strong><br /><span class="text-white/75">Kartu kontras, flashcard, &amp; panduan stimulasi.</span></div>
-        <div class="p-3.5 rounded-xl bg-white/10"><strong>PDF Workbook (12 Hal A4)</strong><br /><span class="text-white/75">Worksheet &amp; bahan ajar 0–33 bulan.</span></div>
-        <div class="p-3.5 rounded-xl bg-white/10"><strong>Workbook Excel (.xlsx)</strong><br /><span class="text-white/75">Ekspor seluruh 1.000 hari &amp; catatan.</span></div>
-        <div class="p-3.5 rounded-xl bg-white/10"><strong>Glosarium &amp; Checklist</strong><br /><span class="text-white/75">12 istilah 1.000 HPK &amp; kesiapan orang tua.</span></div>
+        <div class="col-span-12 lg:col-span-5 flex lg:justify-end">
+          <button type="button" data-action="open-app-modal" class="cta-btn">
+            <span>Buka Teman 1.000 Hari</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
-
-    <footer class="text-center text-xs text-[#7B8794] pb-6 space-y-2">
-      <p>Teman 1.000 Hari · Dirancang untuk mendampingi stimulasi rumah yang hangat, sederhana, dan konsisten.</p>
-      <p><a href="./index.html" class="text-[#2F5D50] font-bold hover:underline">Buka Aplikasi Web →</a></p>
-    </footer>
   </main>
+
+  <footer class="border-t border-[#E6E1D8] py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 t-label text-[#5C6B73]">
+      <p>Teman 1.000 Hari · Panduan &amp; Web App Stimulasi Bayi Lengkap.</p>
+      <a href="./index.html"  class="font-semibold text-[#2F5D50] hover:underline">
+        Lihat Versi Live →
+      </a>
+    </div>
+  </footer>
+
+  <!-- In-page Modal (safe for Canvas sandbox) -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2933]/50 backdrop-blur-sm px-4">
+    <div class="bg-white rounded-3xl border border-[#E6E1D8] max-w-md w-full p-7 space-y-5 shadow-2xl">
+      <div class="space-y-1.5">
+        <p class="t-label font-semibold text-[#2F5D50]">Web App Teman 1.000 Hari</p>
+        <h3 class="t-body font-bold text-[#1F2933]">Buka aplikasi Teman 1.000 Hari live</h3>
+        <p class="t-label text-[#5C6B73]">
+          Klik tombol di bawah untuk membuka web app Teman 1.000 Hari.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="./index.html"  class="cta-btn flex-1">
+          <span>Buka Live App</span>
+        </a>
+        <button type="button" id="closeModalBtn" class="t-label font-semibold px-5 py-3.5 rounded-full border border-[#D8D2C6] hover:bg-[#FAF8F5] transition-colors">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Prinsip 6: Staggered word reveal on hero headline
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) {
+        const words = heroTitle.textContent.trim().split(/\s+/);
+        heroTitle.textContent = '';
+        words.forEach((word, i) => {
+          const span = document.createElement('span');
+          span.className = 'reveal-word';
+          span.textContent = word;
+          span.style.animationDelay = (i * 0.08 + 0.05) + 's';
+          heroTitle.appendChild(span);
+          if (i < words.length - 1) {
+            heroTitle.appendChild(document.createTextNode(' '));
+          }
+        });
+      }
+
+      // 2. Scroll reveal for cards & sections
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 3. Prinsip 5: Interactive 3D Card Fan (Swipe / Drag / Arrow / Click to Center)
+      const fanStage = document.getElementById('fanStage');
+      const fanCards = Array.from(document.querySelectorAll('.fan-card'));
+      const fanDots = Array.from(document.querySelectorAll('.fan-dot'));
+      const fanPrev = document.getElementById('fanPrev');
+      const fanNext = document.getElementById('fanNext');
+      const fanCaption = document.getElementById('fanCaption');
+      const cardNames = [
+        'Sensory (Hari 1–60)',
+        'MPASI Awal (Hari 180–270)',
+        '54 Kartu Suara ID & EN',
+        'Poster A4 & 55 Ceklist',
+        'Graduation (Hari 1.000)'
+      ];
+      let activeIndex = 2;
+      const totalCards = fanCards.length;
+
+      function renderFan() {
+        fanCards.forEach((card, i) => {
+          // Circular distance mapped into slots 0..4 with activeIndex always at center slot 2
+          let rel = (i - activeIndex + totalCards) % totalCards;
+          if (rel > 2) rel -= totalCards;
+          const slot = rel + 2; // 0, 1, 2, 3, 4
+          card.setAttribute('data-pos', String(slot));
+          card.classList.toggle('is-active', i === activeIndex);
+        });
+        fanDots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === activeIndex);
+        });
+        if (fanCaption && cardNames[activeIndex]) {
+          fanCaption.innerHTML = 'Geser atau klik kartu — <span class="text-[#1F2933] font-medium">' + cardNames[activeIndex] + '</span> sedang dipilih.';
+        }
+      }
+
+      function setActiveIndex(idx) {
+        activeIndex = (idx + totalCards) % totalCards;
+        renderFan();
+      }
+
+      // Click / Keyboard on cards
+      let dragged = false;
+      fanCards.forEach((card, i) => {
+        card.addEventListener('click', () => {
+          if (dragged) return;
+          setActiveIndex(i);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActiveIndex(i);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setActiveIndex(activeIndex - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setActiveIndex(activeIndex + 1);
+          }
+        });
+      });
+
+      if (fanPrev) fanPrev.addEventListener('click', () => setActiveIndex(activeIndex - 1));
+      if (fanNext) fanNext.addEventListener('click', () => setActiveIndex(activeIndex + 1));
+      fanDots.forEach((dot, i) => dot.addEventListener('click', () => setActiveIndex(i)));
+
+      // Touch & Pointer Drag Swipe left/right
+      if (fanStage) {
+        let startX = null;
+        fanStage.addEventListener('pointerdown', (e) => {
+          startX = e.clientX;
+          dragged = false;
+        });
+        fanStage.addEventListener('pointermove', (e) => {
+          if (startX === null) return;
+          if (Math.abs(e.clientX - startX) > 12) dragged = true;
+        });
+        const finishDrag = (e) => {
+          if (startX === null) return;
+          const deltaX = e.clientX - startX;
+          if (Math.abs(deltaX) > 40) {
+            if (deltaX < 0) setActiveIndex(activeIndex + 1);
+            else setActiveIndex(activeIndex - 1);
+          }
+          startX = null;
+          setTimeout(() => { dragged = false; }, 50);
+        };
+        fanStage.addEventListener('pointerup', finishDrag);
+        fanStage.addEventListener('pointercancel', () => { startX = null; dragged = false; });
+      }
+
+      renderFan();
+
+      // 4. Prinsip 7: Scroll-linked transition (Hari 1 malam tenang -> Hari 1.000 pagi cerah)
+      const journeyWrapper = document.querySelector('.journey-wrapper');
+      const journeySticky = document.getElementById('journeySticky');
+      const journeyGlow = document.getElementById('journeyGlow');
+      const journeyPhaseLabel = document.getElementById('journeyPhaseLabel');
+      const journeyHeadline = document.getElementById('journeyHeadline');
+      const journeyDesc = document.getElementById('journeyDesc');
+      const journeyDayCounter = document.getElementById('journeyDayCounter');
+      const journeyProgressBar = document.getElementById('journeyProgressBar');
+
+      function lerp(a, b, t) {
+        return Math.round(a + (b - a) * t);
+      }
+
+      function updateJourney() {
+        if (!journeyWrapper || !journeySticky) return;
+        const rect = journeyWrapper.getBoundingClientRect();
+        const maxScroll = Math.max(1, journeyWrapper.offsetHeight - window.innerHeight);
+        const raw = Math.min(1, Math.max(0, -rect.top / maxScroll));
+
+        // Interpolate from calm dark sage (#162320) -> warm light cream (#FAF8F5)
+        const bgR = lerp(22, 245, raw);
+        const bgG = lerp(35, 241, raw);
+        const bgB = lerp(32, 232, raw);
+        journeySticky.style.backgroundColor = 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')';
+
+        // Switch ink polarity smoothly past midpoint
+        if (raw < 0.52) {
+          journeySticky.style.color = '#F4F1EA';
+        } else {
+          journeySticky.style.color = '#1F2933';
+        }
+
+        if (journeyGlow) {
+          journeyGlow.style.background = 'radial-gradient(circle at ' + Math.round(25 + raw * 55) + '% ' + Math.round(70 - raw * 40) + '%, rgba(47,93,80,' + (0.38 - raw * 0.2).toFixed(2) + '), transparent 58%)';
+        }
+
+        const day = Math.max(1, Math.min(1000, Math.round(1 + raw * 999)));
+        if (journeyDayCounter) journeyDayCounter.textContent = 'Hari ' + day.toLocaleString('id-ID') + ' / 1.000';
+        if (journeyProgressBar) journeyProgressBar.style.width = Math.max(4, raw * 100).toFixed(1) + '%';
+
+        if (journeyPhaseLabel && journeyHeadline && journeyDesc) {
+          if (raw < 0.35) {
+            journeyPhaseLabel.textContent = 'Hari ke-1 — Awal yang tenang';
+            journeyHeadline.textContent = 'Mulai pelan, tumbuh bersama setiap hari.';
+            journeyDesc.textContent = 'Tiga langkah sederhana tanpa membeli mainan jutaan. Cukup 15 menit yang konsisten untuk stimulasi sesuai usia.';
+          } else if (raw < 0.72) {
+            journeyPhaseLabel.textContent = 'Hari ke-500 — Eksplorasi & kata pertama';
+            journeyHeadline.textContent = 'Audio dua bahasa & resep anti-GTM siap menemani.';
+            journeyDesc.textContent = '54 kartu suara MP3 ID & EN, 20 resep MPASI tinggi protein hewani, serta 18 script dialog saat menghadapi tantrum.';
+          } else {
+            journeyPhaseLabel.textContent = 'Hari ke-1.000 — Siap lulus tahap emas';
+            journeyHeadline.textContent = 'Semua kenangan & milestone tercatat rapi.';
+            journeyDesc.textContent = '55 ceklist skrining selesai dipantau, poster A4 siap tempel, dan jurnal foto momen tersimpan hangat untuk keluarga.';
+          }
+        }
+      }
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateJourney();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+      updateJourney();
+
+      // 5. Prinsip 8: Hero CTA micro-interaction
+      const heroCta = document.getElementById('heroCta');
+      const heroCtaLabel = document.getElementById('heroCtaLabel');
+      const ctaFeedback = document.getElementById('ctaFeedback');
+      let confirmed = false;
+
+      if (heroCta && heroCtaLabel && ctaFeedback) {
+        heroCta.addEventListener('click', () => {
+          confirmed = !confirmed;
+          if (confirmed) {
+            heroCta.classList.add('is-confirmed');
+            heroCtaLabel.textContent = 'Siap mulai';
+            ctaFeedback.textContent = 'Respons micro-interaction aktif — klik sekali lagi atau gulir ke bawah.';
+            ctaFeedback.style.opacity = '1';
+          } else {
+            heroCta.classList.remove('is-confirmed');
+            heroCtaLabel.textContent = 'Mulai Hari ke-1';
+            ctaFeedback.style.opacity = '0';
+          }
+        });
+      }
+
+      // 6. Demo daily checklist micro-interaction (+10 bintang)
+      const demoTasks = document.querySelectorAll('.demo-task');
+      const demoPoints = document.getElementById('demoPoints');
+      const demoHint = document.getElementById('demoHint');
+      const completed = new Set();
+
+      demoTasks.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-check');
+          const circle = btn.querySelector('span');
+          if (completed.has(id)) {
+            completed.delete(id);
+            btn.classList.remove('bg-[#2F5D50]', 'text-white', 'border-[#2F5D50]');
+            if (circle) circle.innerHTML = '';
+          } else {
+            completed.add(id);
+            btn.classList.add('bg-[#2F5D50]', 'text-white', 'border-[#2F5D50]');
+            if (circle) {
+              circle.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            }
+          }
+          const pts = completed.size * 10;
+          if (demoPoints) demoPoints.textContent = pts + ' bintang';
+          if (demoHint) {
+            demoHint.textContent = completed.size === 3
+              ? 'Semua misi selesai! Rasanya jauh lebih memuaskan dengan umpan balik ringan.'
+              : 'Klik tugas di atas untuk merasakan efek micro-interaction (+10 bintang).';
+          }
+        });
+      });
+
+      // 7. In-page Modal controls
+      const appModal = document.getElementById('appModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const openTriggers = document.querySelectorAll('[data-action="open-app-modal"]');
+
+      function openModal() {
+        if (!appModal) return;
+        appModal.classList.remove('hidden');
+        appModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        if (!appModal) return;
+        appModal.classList.add('hidden');
+        appModal.classList.remove('flex');
+      }
+
+      openTriggers.forEach((t) => t.addEventListener('click', openModal));
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (appModal) {
+        appModal.addEventListener('click', (e) => {
+          if (e.target === appModal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>
